@@ -1,22 +1,10 @@
 import { readFileSync } from 'node:fs';
-
-// One source of truth for published starting rates. The guides are regenerated
-// from the same catalogue used by the tour cards and price panels.
-const catalogue = JSON.parse(readFileSync(new URL('./tour-pricing.json', import.meta.url), 'utf8'));
-const rates = new Map(catalogue.items.map(item => [item.url, item]));
-
-function formatPrice(url, guests = 1) {
-  const rate = rates.get(url);
-  if (!rate || !Number.isFinite(rate.price) || rate.minimumGuests !== 2 || !catalogue.gstIncluded) {
-    throw new Error(`Missing or incompatible published tour price: ${url}`);
-  }
-  return `Rs. ${(rate.price * guests).toLocaleString('en-IN')}`;
-}
+import { formatTourPrice } from './tour-rate.mjs';
 
 function content(name) {
   return readFileSync(new URL(`./article-content/${name}.html.inc`, import.meta.url), 'utf8')
     .replace(/\{\{(price|two-guests):([^}]+)\}\}/g, (match, type, url) =>
-      formatPrice(url, type === 'two-guests' ? 2 : 1));
+      `Rs. ${formatTourPrice(url, type === 'two-guests' ? 2 : 1)}`);
 }
 
 function enquiry(title, lead) {

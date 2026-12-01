@@ -1,12 +1,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { formatTourPrice } from './tour-rate.mjs';
 
 const durations = ['one-day', 'two-days', 'three-days'];
-const rates = {
-  Varanasi: [5200, 6800, 7875],
-  Ayodhya: [6500, 8500, 10500],
-  Lucknow: [6500, 8500, 10500],
-};
 const start = '<!-- TV_BROCHURE_START -->';
 const end = '<!-- TV_BROCHURE_END -->';
 const css = '/assets/css/itinerary-download.css';
@@ -18,7 +14,7 @@ const clear = html => html.replace(/<!-- TV_BROCHURE_START -->[\s\S]*?<!-- TV_BR
   .replace(/<a data-brochure-shortcut href="#itinerary-pdf">Get the PDF<\/a>/g, '');
 const withCss = html => html.replace('</head>', `<link rel="stylesheet" href="${css}">\n</head>`);
 
-for (const [city, prices] of Object.entries(rates)) {
+for (const city of ['Varanasi', 'Ayodhya', 'Lucknow']) {
   for (const [i, duration] of durations.entries()) {
     const days = i + 1;
     const route = `/tours/${city.toLowerCase()}-tour-in-${duration}/`;
@@ -28,7 +24,7 @@ for (const [city, prices] of Object.entries(rates)) {
     const cover = `/assets/images/itinerary-covers/${id}.webp`;
     if (![pdf, cover].every(asset => fs.existsSync('.' + asset))) throw new Error('Missing brochure or cover for ' + route);
     const name = `${days}-day ${city} itinerary`;
-    const offer = '₹' + (prices[i] * 2).toLocaleString('en-IN');
+    const offer = '₹' + formatTourPrice(route, 2);
     const download = `<a class="tv-pdf-file" href="${pdf}" download="${id}.pdf">Download the PDF</a>`;
     const box = `${start}
 <section class="tv-pdf-box" id="itinerary-pdf" aria-labelledby="tv-pdf-title">
