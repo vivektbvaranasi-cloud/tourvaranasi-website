@@ -13,3 +13,4 @@ form.page-enquiry-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)
 .page-enquiry-form button[type=submit]:hover{background:#7a654f!important}.page-enquiry-form button:disabled{opacity:.65;cursor:wait}
 .page-enquiry-form input:focus-visible,.page-enquiry-form textarea:focus-visible,.page-enquiry-form button:focus-visible{outline:2px solid #9a8265;outline-offset:3px}
 @media(max-width:680px){form.page-enquiry-form{grid-template-columns:1fr;gap:16px}.page-enquiry-form button[type=submit]{width:100%}.page-enquiry-form .page-enquiry-context{padding:15px}}
+#tour-enquiry{scroll-margin-top:6rem}

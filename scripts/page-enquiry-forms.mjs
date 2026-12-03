@@ -20,6 +20,14 @@ for(const file of walk()) {
  let html=fs.readFileSync(file,'utf8');let index=0;
  const title=plain(html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1]||'A private journey');
  const route='/'+file.replace(/index\.html$/,'');
+ const brochureTour = /^\/tours\/((?:varanasi|ayodhya|lucknow)-tour-in-(?:one-day|two-days|three-days))\/$/.exec(route);
+ if (brochureTour) {
+  // Four city itineraries originally sent guests to the general planner.
+  // Render the same prefilled, registered enquiry form used by the other five.
+  const plannerLink = `<a class="btn primary" href="/plan-my-journey/?tour=${brochureTour[1]}">Enquire about this tour</a>`;
+  html = html.replace(/<h2>Plan this tour<\/h2>[\s\S]*?<\/section>/i, section =>
+   section.replace(plannerLink, '<form name="journey-enquiry" method="POST" data-netlify="true"></form>'));
+ }
  const experience=experiences.find(e=>e.url===route);
  const isDestination=file.startsWith('destinations/');
  const interest=generic[file]?.[0]||(isDestination?`${title} private visit`:title);
@@ -30,9 +38,10 @@ for(const file of walk()) {
  html=html.replace(/<form\b([^>]*)>[\s\S]*?<\/form>/gi,(whole,attrs)=>{
   if(!/\b(?:data-)?netlify(?:=|\s)/i.test(attrs))return whole;
   if(/data-compact-enquiry="true"/.test(attrs))return whole;
-  const name=attrs.match(/\bname=["']([^"']+)["']/i)?.[1];if(!name||name==='plan-my-journey')return whole;
+  const name=attrs.match(/\bname=["']([^"']+)["']/i)?.[1];if(!name||name==='plan-my-journey'||name==='itinerary-downloads')return whole;
   const id=`page-enquiry-${++index}`;total++;
-  return `<form class="quote-form page-enquiry-form" name="${esc(name)}" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="company-website" data-page-enquiry="true">
+  const anchor = brochureTour && index === 1 ? ' id="tour-enquiry"' : '';
+  return `<form${anchor} class="quote-form page-enquiry-form" name="${esc(name)}" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="company-website" data-page-enquiry="true">
 <input type="hidden" name="form-name" value="${esc(name)}"><input type="hidden" name="source_page" value="${esc(route)}"><input type="hidden" name="email"><input type="hidden" name="phone">
 <p class="hp" hidden><label>Leave this empty<input name="company-website" tabindex="-1" autocomplete="off"></label></p>
 <div class="full page-enquiry-context"><label for="${id}-interest">${isDestination?'Your destination':experience?'Your experience':generic[file]?'Your enquiry':'Your tour'}${duration?` <span class="page-enquiry-duration">${esc(duration)}</span>`:''}</label><input id="${id}-interest" name="journey-interest" value="${esc(interest)}" required aria-describedby="${id}-hint"><p id="${id}-hint" class="page-enquiry-hint">Already selected for you. You can change it here.</p></div>
@@ -44,6 +53,7 @@ for(const file of walk()) {
 <div class="full"><button type="submit">${experience?'Plan my experience':isDestination?'Plan my visit':'Help plan my trip'}</button><p class="page-enquiry-hint">No obligation to book. Our local team will reply personally. <a href="/privacy-policy/">Privacy policy</a></p></div>
 </form>`;
  });
+ if(brochureTour && !index)throw new Error('Missing brochure enquiry form on ' + route);
  if(!index)continue;
  html=html.replace(/<link\b[^>]*href=["']\/assets\/css\/page-enquiry\.css[^"']*["'][^>]*>\s*/g,'').replace('</head>','<link rel="stylesheet" href="/assets/css/page-enquiry.css">\n</head>');
  fs.writeFileSync(file,html);

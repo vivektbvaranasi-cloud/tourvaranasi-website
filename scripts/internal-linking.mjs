@@ -13,7 +13,8 @@ const L = {
   fourDay: link('/tours/4-days-varanasi-tour/', '4 Days Varanasi Tour', 'Allow more time for the city’s riverfront, temples, Sarnath and local cultural experiences.', 'tour'),
   oneDay: link('/tours/varanasi-tour-in-one-day/', 'Varanasi in One Day', 'A compact private programme for travellers with only one full day in the city.', 'tour'),
   boatTour: link('/tours/varanasi-boat-ride/', 'Private Varanasi Boat Ride', 'Plan a private Ganges boat experience with realistic timing and river-operation considerations.', 'tour'),
-  sarnathTour: link('/tours/varanasi-sarnath-tour/', 'Varanasi & Sarnath Tour', 'Combine the living city with Sarnath’s principal Buddhist monuments in one private programme.', 'tour'),
+  aartiTour: link('/tours/evening-prayer-ceremony/', 'Private evening Ganga Aarti', 'Compare the seated viewing options and ask about arrangements for your date.', 'tour'),
+  sarnathTour: link('/tours/varanasi-sarnath-tour/', 'Private half-day Sarnath tour', 'See the itinerary, car, guide and entrance fees for a private visit from Varanasi.', 'tour'),
   walkingTour: link('/tours/varanasi-walking-tour/', 'Varanasi Walking Tour', 'Explore the old-city lanes, bazaars and riverfront on foot with a local guide.', 'tour'),
   ayodhyaTour: link('/tours/5-days-varanasi-ayodhya-tour-1/', 'Varanasi & Ayodhya Journey', 'Connect Kashi and Ayodhya with enough time for both cities rather than rushing either one.', 'tour'),
   sacredTour: link('/tours/6-days-varanasi-prayagraj-ayodhya-tour-2/', 'Varanasi, Prayagraj & Ayodhya', 'Link Kashi, Triveni Sangam and Ayodhya in a practical private overland journey.', 'tour'),
@@ -21,6 +22,8 @@ const L = {
   buddhistTour: link('/tours/6-days-varanasi-bodhgaya-rajgir-nalanda-patna-tour-1/', 'Bodh Gaya, Rajgir, Nalanda & Patna', 'Continue deeper into Bihar’s major Buddhist and historic sites.', 'tour'),
 
   daysGuide: link('/blogs/post/how-many-days-in-varanasi/', 'How Many Days in Varanasi?', 'Compare one, two, three and longer stays before deciding how much time to allow.', 'guide'),
+  seniorGuide: link('/travel-guide/varanasi-tour-for-senior-citizens/', 'Varanasi with older travellers', 'Plan the walk to the ghats, steps, seating and the return to your vehicle.', 'guide'),
+  firstVisit: link('/travel-guide/first-time-in-varanasi/', 'Your first visit to Varanasi', 'Choose where to stay and how to fit in the ghats, city walks and Sarnath.', 'guide'),
   sunriseGuide: link('/blogs/post/sunrise-boat-ride-varanasi-guide/', 'Sunrise Boat Ride Guide', 'Read practical advice on timing, route, river conditions and what to expect on the Ganges.', 'guide'),
   aartiGuide: link('/blogs/post/ganga-aarti-varanasi-guide/', 'Ganga Aarti Guide', 'Compare balcony, Sankalp seating and river-viewing options before choosing the right experience.', 'guide'),
   sarnathGuide: link('/blogs/post/sarnath-from-varanasi/', 'Sarnath from Varanasi', 'Plan Sarnath with realistic travel time, monument sequence and museum-opening considerations.', 'guide'),
@@ -128,7 +131,19 @@ function choose(rel, html) {
     else items = [L.twoDay, L.daysGuide, L.aartiGuide, L.standards];
   }
 
-  if (rel === 'about-us/index.html') {
+  if (url === L.aartiGuide.href) {
+    heading = 'Plan your evening at the ghats';
+    intro = 'See what a guided evening includes and how to plan the approach if someone in your party needs a seat or a shorter walk.';
+    items = [L.aartiTour, L.seniorGuide];
+  } else if (url === L.sarnathGuide.href) {
+    heading = 'Arrange your visit to Sarnath';
+    intro = 'Choose a private half-day visit from your hotel or continue to the Buddhist sites of Bihar and Nepal.';
+    items = [L.sarnathTour, L.buddhistGuide];
+  } else if (url === L.daysGuide.href) {
+    heading = 'Plan the rest of your stay';
+    intro = 'Choose a base for your sightseeing or spread the visits over four days.';
+    items = [L.stayGuide, L.fourDay, L.firstVisit];
+  } else if (rel === 'about-us/index.html') {
     heading = 'Plan with confidence';
     intro = 'See how we work, what guests say and which first-time itinerary is most useful as a starting point.';
     items = [L.reviews, L.standards, L.twoDay];

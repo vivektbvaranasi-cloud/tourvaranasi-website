@@ -4,11 +4,13 @@
  * Works on generated HTML; deterministic and safe to rerun.
  */
 import { readFile, writeFile } from 'node:fs/promises';
+import { formatTourPrice } from './tour-rate.mjs';
 
 const P = {
   wheelchair: 'travel-guide/ayodhya-ram-mandir-wheelchair-assistance/index.html',
   december: 'blogs/post/varanasi-in-december/index.html',
   sarnath: 'blogs/post/sarnath-from-varanasi/index.html',
+  aarti: 'blogs/post/ganga-aarti-varanasi-guide/index.html',
   guide: 'travel-guide/private-tour-guide-varanasi/index.html',
   days: 'blogs/post/how-many-days-in-varanasi/index.html'
 };
@@ -50,15 +52,37 @@ function ensureStyle(html) {
 function box(aria, body) {
   return `<aside class="tv-seo-oct26" aria-label="${esc(aria)}">${body}</aside>`;
 }
-function addNearArticleStart(html, slug, block) {
+function addNearArticleStart(html, slug, block, afterQuickAnswer) {
   const marker = `<!-- TV_SEO_OCT26_${slug}_START -->`;
+  const end = `<!-- TV_SEO_OCT26_${slug}_END -->`;
+  if (afterQuickAnswer) {
+    // Replace older versions, including those below the lead photograph.
+    html = html.replace(new RegExp(marker + '[\\s\\S]*?' + end + '\\s*', 'g'), '');
+    const answer = /<div class="quick-answer">[\s\S]*?<\/div>/;
+    if (!answer.test(html)) throw new Error(`Missing quick answer on ${slug}`);
+    return html.replace(answer, match => `${match}${marker}\n${block}\n${end}\n`);
+  }
   if (html.includes(marker)) return html;
   const section = html.indexOf('<section class="section narrow prose"');
   if (section < 0) throw new Error(`Missing prose section on ${slug}`);
   const h2 = html.indexOf('<h2', section);
   if (h2 < 0 || h2 > html.indexOf('</section>', section)) throw new Error(`Missing article H2 on ${slug}`);
-  return html.slice(0,h2) + marker + '\n' + block + `\n<!-- TV_SEO_OCT26_${slug}_END -->\n` + html.slice(h2);
+  return html.slice(0,h2) + marker + '\n' + block + `\n${end}\n` + html.slice(h2);
 }
+
+const sarnathTour = '/tours/varanasi-sarnath-tour/';
+const sarnathPickupMessage = 'Please check a private half-day Sarnath trip from my hotel. Hotel or area: __. Date: __. Guests: __. I need to be back by: __. Please confirm the pickup point, return time and price.';
+const sarnathWhatsApp = 'https://wa.me/917457905011?text=' + encodeURIComponent(sarnathPickupMessage);
+const aartiTour = '/tours/evening-prayer-ceremony/';
+const durations = [
+  ['One day', 'one-day', 'For a full day in the city, from sunrise to evening Aarti.'],
+  ['Two days', 'two-days', 'For an arrival evening by the ghats and a second day for the river, temples and Sarnath.'],
+  ['Three days', 'three-days', 'For two nights, with separate mornings for the old city and Sarnath.']
+];
+const brochureChoices = durations.map(([label, slug, summary]) => {
+  const route = `/tours/varanasi-tour-in-${slug}/`;
+  return `<li><strong>${label} · from ₹${formatTourPrice(route, 2)} for two.</strong> ${summary} <a href="${route}#itinerary-pdf">${label} in Varanasi: photo itinerary and quote (PDF)</a></li>`;
+}).join('');
 
 const priority = [
   {
@@ -74,9 +98,14 @@ const priority = [
       '<p><strong>Planning a December visit?</strong> Compare our <a href="/tours/varanasi-tour-in-two-days/">two-day private Varanasi tour</a>, <a href="/tours/varanasi-tour-in-three-days/">three-day private tour</a> and <a href="/tours/4-days-varanasi-tour/">four-day itinerary</a> before fixing your dates.</p><p>We can arrange a private guide, car, suitable Ganga Aarti seating and Sarnath. Winter river outings depend on permission, visibility and local conditions. <a href="/plan-my-journey/">Request a tailored December itinerary</a>.</p>')
   },
   {
-    path:P.sarnath,key:'SARNATH',
+    path:P.sarnath,key:'SARNATH', afterQuickAnswer:true,
     body:box('Private Sarnath visit options',
-      '<p>Leaving from a Cantonment hotel, Assi Ghat or the old city? <a href="#sarnath-pickup">Compare pickup points and return times</a> for your half-day visit.</p>')
+      `<p><strong>Private half-day Sarnath tour from ₹${formatTourPrice(sarnathTour, 2)} for two.</strong> The starting price includes GST, a private sedan, a local guide and the listed entrance fees. Allow about 2½ hours at Sarnath plus the drive each way. <a href="#sarnath-pickup">Check the pickup and return times for your hotel area</a>.</p><p><a href="${sarnathWhatsApp}">Ask on WhatsApp about pickup from my hotel on my date</a> or <a href="${sarnathTour}">see the Sarnath itinerary and inclusions</a>.</p>`)
+  },
+  {
+    path:P.aarti,key:'AARTI', afterQuickAnswer:true,
+    body:box('Private Ganga Aarti arrangements',
+      `<p><strong>Ganga Aarti with reserved chairs starts at ₹${formatTourPrice(aartiTour, 2)} for two, including GST.</strong> Meet in the old city for a local guide, cycle rickshaw and reserved seating. <a href="${aartiTour}">See the viewing options and inclusions</a> or <a href="${aartiTour}#plan">check seating for your date</a>.</p>`)
   },
   {
     path:P.guide,key:'PRIVATE_GUIDE',
@@ -86,9 +115,9 @@ const priority = [
       '<p><strong>Need a complete private Varanasi tour rather than guide-only services?</strong> See our <a href="/tours/">private Varanasi tours</a>, including <a href="/tours/varanasi-tour-in-two-days/">two-day</a> and <a href="/tours/varanasi-tour-in-three-days/">three-day guided itineraries</a>. We quote guides, transport, boats and Ganga Aarti arrangements transparently for your dates.</p>')
   },
   {
-    path:P.days,key:'DAYS',
+    path:P.days,key:'DAYS', afterQuickAnswer:true,
     body:box('Compare private Varanasi itineraries',
-      '<p><strong>Ready to choose your stay length?</strong> Compare our <a href="/tours/varanasi-tour-in-one-day/">one-day Varanasi tour</a>, <a href="/tours/varanasi-tour-in-two-days/">two-day itinerary</a>, <a href="/tours/varanasi-tour-in-three-days/">three-day itinerary</a> and <a href="/tours/4-days-varanasi-tour/">four-day private visit</a>. The programme can be adjusted to your flight times, walking comfort and interests.</p>')
+      `<p><strong>Compare private Varanasi tours for two</strong></p><p>Starting totals include GST for a minimum of two guests travelling together. Hotels are extra. Choose a tour to download its photo itinerary and quote by entering your email.</p><ul>${brochureChoices}</ul><p>Staying longer? <a href="/tours/4-days-varanasi-tour/">Explore the four-day itinerary</a>.</p>`)
   }
 ];
 
@@ -138,7 +167,7 @@ for (const page of priority) {
   let html = await readFile(page.path, 'utf8'); // hard failure if main priority page wasn't generated
   const before = html;
   if (page.title) html = metadata(html, page.title, page.description);
-  html = addNearArticleStart(html, page.key, page.body);
+  html = addNearArticleStart(html, page.key, page.body, page.afterQuickAnswer);
   html = ensureStyle(html);
   if (html !== before) { await writeFile(page.path, html); changed.push(page.path); }
 }

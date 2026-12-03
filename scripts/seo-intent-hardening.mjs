@@ -74,11 +74,11 @@ const pages = [
   {
     path: 'tours/evening-prayer-ceremony/index.html',
     oldNames: ['Evening Ganga Aarti in Varanasi', 'Ganga Aarti in Varanasi'],
-    title: 'Ganga Aarti Varanasi | Premium Sankalp & Balcony Viewing',
+    title: 'Ganga Aarti Varanasi | Reserved Ghat Chairs & Private Guide',
     name: 'Ganga Aarti in Varanasi',
-    description: 'Experience Ganga Aarti in Varanasi with premium Sankalp seating, balcony viewing or reserved chairs, arranged with a private local guide.',
+    description: 'Watch Ganga Aarti from reserved ghat chairs with a local guide in Varanasi. Ask for a separate quote for a balcony or Sankalp participation if available.',
     relatedHeading: 'Choose the right way to experience Ganga Aarti.',
-    relatedIntro: 'We explain the trade-offs between Sankalp participation, balcony viewing, reserved chairs and river viewing before recommending a position.',
+    relatedIntro: 'See what the reserved chair includes, how the optional balcony and Sankalp arrangements work and which river permissions need checking for your date.',
     relatedItems: [
       ['/blogs/post/ganga-aarti-varanasi-guide/', 'Ganga Aarti Guide', 'Compare the main viewing options and understand what each experience actually feels like.'],
       ['/tours/varanasi-tour-in-two-days/', '2 Days Varanasi Tour', 'Place the evening Aarti inside a practical first-time Varanasi itinerary.'],

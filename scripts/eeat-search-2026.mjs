@@ -16,8 +16,14 @@ const URL_RENAMES = new Map([
   ['/tours/8-days-varanasi-prayagraj-ayodhya-agra-vrindavan-mathura-delhi-tour/', '/tours/9-days-varanasi-prayagraj-ayodhya-agra-vrindavan-mathura-delhi-tour/']
 ]);
 
-const HREFLANG = [
-  ['en', '/'], ['de', '/de/'], ['fr', '/fr/'], ['es', '/es/'], ['it', '/it/'], ['ja', '/ja/'], ['zh-CN', '/zh/'], ['x-default', '/']
+const languageHomes = [
+  ['en', '/', 'English', 'Languages'],
+  ['de', '/de/', 'Deutsch', 'Sprachen'],
+  ['fr', '/fr/', 'Français', 'Langues'],
+  ['es', '/es/', 'Español', 'Idiomas'],
+  ['it', '/it/', 'Italiano', 'Lingue'],
+  ['ja', '/ja/', '日本語', '言語'],
+  ['zh-CN', '/zh/', '简体中文', '语言']
 ];
 
 const languageFooters = {
@@ -97,10 +103,28 @@ function ensureAuthorMeta(html, isArticle) {
 }
 
 function applyHreflang(html, path) {
-  if (!['/','/de/','/fr/','/es/','/it/','/ja/','/zh/'].includes(path)) return html;
+  if (!languageHomes.some(([, url]) => url === path)) return html;
   html=html.replace(/\s*<link\b[^>]*hreflang=["'][^"']+["'][^>]*>\s*/gi,'');
-  const links=HREFLANG.map(([lang,p])=>`<link rel="alternate" hreflang="${lang}" href="${SITE}${p}"/>`).join('');
+  const links=[...languageHomes, ['x-default', '/']].map(([lang,p])=>`<link rel="alternate" hreflang="${lang}" href="${SITE}${p}"/>`).join('');
   return html.replace(/<\/head>/i,links+'\n</head>');
+}
+
+function addLanguageNavigation(html, path) {
+  const current = languageHomes.find(([, url]) => url === path) || languageHomes[0];
+  const label = current[3];
+  const links = languageHomes.map(([lang, url, name]) => {
+    const selected = url === path ? ' aria-current="page"' : '';
+    return `<a lang="${lang}" hreflang="${lang}" href="${url}"${selected}>${name}</a>`;
+  }).join('');
+  const footer = `<nav class="tv-language-footer" aria-label="${label}"><strong>${label}</strong>${links}</nav>`;
+  const menu = `<details class="tv-language-switcher"><summary>${label}</summary><div class="tv-language-menu">${links}</div></details>`;
+  if (!html.includes('class="tv-language-footer"')) {
+    html = html.replace('<div class="tvf-bottom">', footer + '\n  <div class="tvf-bottom">');
+  }
+  if (!html.includes('class="tv-language-switcher"')) {
+    html = html.replace(/<div class="(?:navlinks|tv-navlinks)">/i, tag => tag + menu);
+  }
+  return html;
 }
 
 function socialRel(html) {
@@ -167,7 +191,7 @@ function localizedFooter(lang) {
         <a class="tvf-logo-link" href="/" aria-label="Tour Varanasi home"><span class="tvf-logo-plate"><img src="/tour-varanasi-logo.png" alt="Tour Varanasi" width="205" height="48" loading="lazy" decoding="async"></span></a>
         <p>${t.desc}</p>
       </div>
-      <div class="tvf-col"><h4>${t.destinations}</h4><a href="/tours/">Varanasi</a><a href="/tours/5-days-varanasi-ayodhya-tour-1/">Ayodhya</a><a href="/tours/lucknow-tour-in-one-day/">Lucknow</a><a href="/journeys-beyond-varanasi/">Buddhist Heartlands</a></div>
+      <div class="tvf-col"><h4>${t.destinations}</h4><a href="/tours/">Varanasi</a><a href="/blogs/post/prayagraj-one-day-guide/">Prayagraj</a><a href="/tours/5-days-varanasi-ayodhya-tour-1/">Ayodhya</a><a href="/tours/lucknow-tour-in-one-day/">Lucknow</a><a href="/journeys-beyond-varanasi/">Buddhist Heartlands</a></div>
       <div class="tvf-col"><h4>${t.tours}</h4><a href="/experiences/">${t.experiences}</a><a href="/reviews/">${t.reviews}</a><a href="/blogs/">${t.guide}</a><a href="/about-us/">${t.about}</a></div>
       <div class="tvf-col"><h4>${t.contact}</h4><a href="/service-standards/">${t.standards}</a><a href="/editorial-policy/">Editorial</a><a href="/privacy-policy/">${t.privacy}</a><a href="/sitemap.xml">${t.sitemap}</a><div class="tvf-contact"><a href="https://wa.me/917457905011" target="_blank" rel="noopener">+91 74579 05011 · WhatsApp</a><a href="mailto:tours@tourvaranasi.com">tours@tourvaranasi.com</a></div></div>
     </div>
@@ -196,6 +220,7 @@ for (const file of files) {
   html=rewriteUrls(html);
   html=cleanLanguagePage(html,rel);
   html=applyHreflang(html,sitePath(file));
+  html=addLanguageNavigation(html,sitePath(file));
   html=socialRel(html);
   const article=rel.startsWith('blogs/post/') || rel.startsWith('travel-guide/');
   html=ensureAuthorMeta(html,article);

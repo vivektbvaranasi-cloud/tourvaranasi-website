@@ -25,7 +25,7 @@ const footer=`<!-- TV_UNIFIED_FOOTER_START -->
         <h4>Destinations</h4>
         <a href="/tours/">Varanasi</a>
         <a href="/tours/5-days-varanasi-ayodhya-tour-1/">Ayodhya</a>
-        <a href="/tours/6-days-varanasi-prayagraj-ayodhya-tour-2/">Prayagraj</a>
+        <a href="/blogs/post/prayagraj-one-day-guide/">Prayagraj</a>
         <a href="/journeys-beyond-varanasi/">Buddhist Heartlands</a>
       </div>
       <div class="tvf-col">

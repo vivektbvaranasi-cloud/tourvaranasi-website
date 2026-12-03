@@ -12,21 +12,28 @@
   function read(storage, key) { try { return window[storage].getItem(key); } catch (_) { return null; } }
   function write(storage, key, value) { try { window[storage].setItem(key, value); } catch (_) {} }
   function path(value) {
+    if (!value) return '';
     try { const url = new URL(value, window.location.origin); return url.origin === window.location.origin ? url.pathname : ''; }
     catch (_) { return ''; }
   }
   function domain(value) { try { return new URL(value).hostname; } catch (_) { return ''; } }
   function campaign(value) { return /^[a-zA-Z0-9 _.-]{1,100}$/.test(value || '') ? value : ''; }
+  function whatsappSource() {
+    if (context.utm_source === 'chatgpt' && context.utm_medium === 'referral' && context.utm_campaign === 'business_agent') return 'Tour Varanasi on ChatGPT';
+    if (context.utm_source === 'itinerary_pdf' && context.utm_campaign === 'city_brochures') return 'Tour Varanasi itinerary PDF';
+    return '';
+  }
   function getContext() {
     const current = window.location.pathname;
     const now = Date.now();
     let saved;
     try { saved = JSON.parse(read('sessionStorage', SESSION_KEY) || 'null'); } catch (_) {}
-    if (!saved || !saved.updated || now - saved.updated > 30 * 60 * 1000) {
-      const params = new URLSearchParams(window.location.search);
+    const params = new URLSearchParams(window.location.search);
+    const source = campaign(params.get('utm_source')), medium = campaign(params.get('utm_medium')), name = campaign(params.get('utm_campaign'));
+    const newCampaign = source && saved && (source !== saved.utm_source || medium !== saved.utm_medium || name !== saved.utm_campaign);
+    if (!saved || !saved.updated || now - saved.updated > 30 * 60 * 1000 || newCampaign) {
       saved = { landing_page: current, referring_domain: domain(document.referrer),
-        utm_source: campaign(params.get('utm_source')), utm_medium: campaign(params.get('utm_medium')),
-        utm_campaign: campaign(params.get('utm_campaign')), previous_page: '' };
+        utm_source: source, utm_medium: medium, utm_campaign: name, previous_page: '' };
     } else {
       saved.previous_page = saved.last_page !== current ? path(saved.last_page) : saved.previous_page;
     }
@@ -75,7 +82,7 @@
     panel.setAttribute('aria-label', 'Analytics preferences');
     panel.style.cssText = 'position:fixed;bottom:80px;left:16px;right:16px;max-width:460px;z-index:200;background:#fff;color:#222;padding:20px;border:1px solid #999;box-shadow:0 4px 20px #0002;font:16px/1.5 Arial,sans-serif;';
     const message = document.createElement('p');
-    message.textContent = 'May we use Google Analytics to understand page visits and enquiry actions? This is optional. Your enquiry details are not sent to Google Analytics.';
+    message.textContent = 'May we use Google Analytics to understand page visits, brochure requests and enquiry actions? This is optional. We keep contact details and form answers out of Google Analytics.';
     panel.appendChild(message);
     function choice(label, value) {
       const button = document.createElement('button');
@@ -182,7 +189,17 @@
     consent = read('localStorage', CONSENT_KEY) || '';
     consentControls(); activate();
     document.querySelectorAll('form').forEach(function (form) {
-      if (FORM_NAMES.has(form.getAttribute('name'))) fillSource(form);
+      const name = form.getAttribute('name');
+      if (FORM_NAMES.has(name) || name === 'itinerary-downloads') fillSource(form);
+    });
+    document.addEventListener('tv:brochure-accepted', function (event) {
+      const form = event.target;
+      if (!(form instanceof HTMLFormElement) || form.getAttribute('name') !== 'itinerary-downloads') return;
+      const city = form.dataset.brochureRequest;
+      const days = Number(form.dataset.durationDays);
+      if (['Varanasi', 'Ayodhya', 'Lucknow'].includes(city) && [1, 2, 3].includes(days)) {
+        emit('brochure_request', { tour_city: city, duration_days: days });
+      }
     });
     document.addEventListener('click', function (event) {
       const link = event.target.closest && event.target.closest('a');
@@ -193,7 +210,9 @@
         // Include only the public page path, never URL query parameters or form values.
         const base = url.searchParams.get('text') || 'Hello Tour Varanasi, please help me plan my journey.';
         if (!base.includes('\nPage: ')) {
-          url.searchParams.set('text', base + '\nPage: ' + window.location.origin + window.location.pathname);
+          const label = whatsappSource();
+          const message = base + '\nPage: ' + window.location.origin + window.location.pathname;
+          url.searchParams.set('text', label ? message + '\nFound via: ' + label : message);
           link.href = url.href;
         }
         emit('whatsapp_click', { link_location: locationOf(link), contact_method: 'whatsapp' });

@@ -12,7 +12,7 @@
 <ul>
 <li>Private local transport for the confirmed itinerary and agreed sightseeing duties.</li>
 <li>An experienced local guide to explain the temples and help coordinate the day's sequence.</li>
-<li>Listed local transfers, entrance and darshan-related arrangements included in the chosen tour, where permissible and specifically confirmed.</li>
+<li>Listed local transfers, entrance fees at other sites and guide assistance for the temple approach as specified in the chosen tour.</li>
 <li>Local operating support to plan movement around pedestrian-only areas and temple security.</li>
 <li>Applicable GST in the published starting rate.</li>
 </ul>
@@ -24,7 +24,7 @@
 <li>Extra guide hours, out-of-town visits and additional private transport outside the agreed programme.</li>
 <li>Tips, additional porterage and other personal costs.</li>
 </ul>
-<div class="price-intent-note"><strong>Important:</strong> Ram Mandir entry and any special access follow the temple administration's current rules. Please do not treat a private tour quotation as a guaranteed VIP queue bypass or a confirmed Mangla Aarti ticket. We discuss only the assistance and arrangements actually available for your date.</div>
+<div class="price-intent-note">Ram Mandir darshan and any official pass offered for your date are free. Your guide can help you reach the entrance. If you request additional assistance, we confirm the service and any third-party fee before booking. The temple controls admission and waiting times.</div>
 <h2>How we would plan a one-day Ayodhya visit</h2>
 <p>With just one day, begin with the temple that matters most to you. We generally protect a substantial block of time for <strong>Shri Ram Janmabhoomi Mandir</strong> because security, approach routes and crowds can change without much warning. Hanuman Garhi and Kanak Bhawan can be fitted around that visit, with the Ram Ki Paidi or Saryu riverfront added if time and energy permit.</p>
 <p>It is tempting to add every temple seen on a map, but old Ayodhya works differently from an ordinary city tour. Private vehicles cannot reach every entrance. You may need an e-rickshaw followed by walking, and the final approach can be around 700–1,500 metres depending on restrictions. Tell us in advance if anyone is elderly or has difficulty walking.</p>

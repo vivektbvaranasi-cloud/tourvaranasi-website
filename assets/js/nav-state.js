@@ -49,7 +49,7 @@
     var p=path();
     document.querySelectorAll('.navlinks,.tv-navlinks').forEach(function(nav){
       ensureBlog(nav);
-      nav.querySelectorAll('a').forEach(function(a){
+      nav.querySelectorAll(':scope > a').forEach(function(a){
         a.classList.remove('is-active');
         a.removeAttribute('aria-current');
         var href=a.getAttribute('href')||'';

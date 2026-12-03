@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { formatTourPrice } from './tour-rate.mjs';
+import { sourceFields } from './enquiry-source-fields.mjs';
 
 const durations = ['one-day', 'two-days', 'three-days'];
 const start = '<!-- TV_BROCHURE_START -->';
@@ -35,9 +36,10 @@ for (const city of ['Varanasi', 'Ayodhya', 'Lucknow']) {
     <p class="tv-pdf-price">PDF quote from ${offer} for two · GST included</p>
   </div>
   <div class="tv-pdf-controls">
-    <form name="itinerary-downloads" method="POST" action="/thank-you/#${id}" data-netlify="true" netlify-honeypot="website" data-brochure-request>
+    <form name="itinerary-downloads" method="POST" action="/thank-you/#${id}" data-netlify="true" netlify-honeypot="website" data-brochure-request="${city}" data-duration-days="${days}">
       <input type="hidden" name="form-name" value="itinerary-downloads">
       <input type="hidden" name="itinerary" value="${name}">
+      ${sourceFields.map(field => `<input type="hidden" name="${field}" value="${field === 'source_page' ? route : ''}">`).join('\n      ')}
       <p hidden><label>Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label></p>
       <label class="tv-pdf-label" for="tv-pdf-email">Email address</label>
       <div class="tv-pdf-fields">

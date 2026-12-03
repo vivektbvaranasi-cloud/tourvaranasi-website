@@ -165,3 +165,67 @@
   .tvf-social-links{justify-content:flex-start!important}
   .tvf-bottom{text-align:left!important;padding-left:20px!important;padding-right:20px!important}
 }
+
+/* These links open the language homepages, including from an English tour. */
+.tv-language-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1rem;
+  width: min(1180px, calc(100% - 56px));
+  margin: 0 auto;
+  padding: 0.5rem 0;
+  border-top: 1px solid rgba(255,255,255,.3);
+  font-size: 0.875rem;
+}
+.tv-language-footer a, .tv-language-footer strong {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: white;
+}
+.tv-language-footer a:hover, .tv-language-footer a[aria-current="page"] {
+  text-decoration: underline;
+}
+.tv-language-switcher { position: relative; }
+.tv-language-switcher summary {
+  display: list-item;
+  width: max-content;
+  min-height: 44px;
+  padding: 0 .4rem;
+  color: #423c36;
+  font: 600 .82rem/44px Inter, Arial, sans-serif;
+  cursor: pointer;
+}
+.tv-language-menu {
+  position: absolute;
+  inset: 100% 0 auto auto;
+  z-index: 4;
+  min-width: 10rem;
+  padding: .35rem;
+  background: #fff;
+  border: 1px solid #d9d4cb;
+  box-shadow: 0 6px 18px rgba(40,32,26,.13);
+}
+.tv-language-menu a {
+  display: block;
+  min-height: 44px;
+  padding: .625rem .75rem;
+  color: #423c36;
+  font-size: .875rem;
+  line-height: 1.5;
+}
+.tv-language-menu a:hover, .tv-language-menu a[aria-current="page"] { background: #f1eee8; }
+.tv-language-switcher :focus-visible, .tv-language-footer a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+@media (max-width:1080px) {
+  .tv-language-switcher { width: 100%; }
+  .tv-language-menu { position: static; min-width: 0; border: 0; box-shadow: none; }
+  .tv-language-switcher[open] .tv-language-menu { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .navlinks.open:has(.tv-language-switcher), .tv-navlinks.open:has(.tv-language-switcher) {
+    max-height: calc(100dvh - 90px);
+    overflow-y: auto;
+  }
+}

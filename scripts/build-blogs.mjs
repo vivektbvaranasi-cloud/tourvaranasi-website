@@ -111,9 +111,9 @@ const existingArticles = [
     n: 8,
     path: 'blogs/post/sarnath-from-varanasi/index.html',
     url: '/blogs/post/sarnath-from-varanasi/',
-    title: 'Varanasi to Sarnath: Distance, Travel Time and Half-Day Itinerary',
-    modified: '2026-11-20',
-    description: 'Sarnath is about 10 km from Varanasi. Plan your drive, time at Dhamek Stupa and the museum, and a half-day route that also works on Fridays.',
+    title: 'Varanasi to Sarnath: 10 km, Travel Time & Half-Day Tour',
+    modified: '2026-12-03',
+    description: 'Allow 30–60 minutes each way by car from Varanasi. Compare hotel pickup points, the half-day price for two and what to visit when the museum closes on Fridays.',
     group: 'Varanasi experiences',
     hero: '/assets/images/user/sarnath-dhamek.jpg',
     photos: [['/assets/images/user/sarnath-1.jpg', 'Dhamek Stupa and the archaeological precinct at Sarnath', 'Sarnath is best given a proper half day rather than squeezed between unrelated city stops.']]
@@ -195,7 +195,11 @@ const newArticles = [
     hero: '/assets/images/user/prayagraj-sangam.jpg',
     photos: [['/assets/images/user/prayagraj-sangam.jpg', 'Boats at Triveni Sangam in Prayagraj', 'The Sangam should be the anchor of the day, with the remaining visits arranged around river and crowd conditions.']],
     quick: 'A useful one-day Prayagraj visit starts at Triveni Sangam, then adds selected temples and one heritage stop. On major bathing dates the same route can take far longer because barricades and vehicle restrictions change completely.',
-    intro: 'Prayagraj is often treated as a quick stop between Varanasi and Ayodhya, but the city deserves a properly sequenced half or full day. The key is to begin with the Sangam while energy is high and keep the rest of the programme flexible.'
+    intro: 'Where you want to sleep that evening determines the route. If your hotel is in Varanasi, allow a full day for the return excursion. If you are moving to Ayodhya, start early, keep the Sangam as your main stop and ask us to quote the onward car separately.',
+    routeLinks: [
+      ['/tours/varanasi-allahabad-tour/', 'See the private day trip from Varanasi and its inclusions'],
+      ['/blogs/post/varanasi-prayagraj-ayodhya-itinerary/', 'Compare a same-day stop and an overnight on the way to Ayodhya']
+    ]
   },
   {
     n: 16,
@@ -424,6 +428,9 @@ function renderNewArticle(article, header, footer) {
   body += `<div class="page-hero"><div aria-label="${esc(article.title)}" class="frame" role="img" style="background-image:url('${article.hero}')"><div class="copy"><div class="eyebrow">Tour Varanasi Travel Guide</div><h1>${esc(article.title)}</h1><p>${esc(article.description)}</p></div></div></div>`;
   body += `<section class="section narrow prose"><div class="quick-answer"><strong>Quick answer</strong><p>${esc(article.quick)}</p></div><p class="article-intro">${esc(article.intro)}</p>`;
 
+  if (article.routeLinks) {
+    body += '<ul>' + article.routeLinks.map(([url, label]) => `<li><a href="${esc(url)}">${esc(label)}</a></li>`).join('') + '</ul>';
+  }
   sections.forEach(([heading, paragraph], index) => {
     body += `<h2>${esc(heading)}</h2><p>${esc(paragraph)}</p>`;
     if (index === 0 && photos[0]) body += figure(photos[0], 'primary');

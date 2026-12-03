@@ -27,6 +27,7 @@
     form.hidden = true;
     result.hidden = false;
     status.textContent = 'Your itinerary and quote are ready. If the download does not start, use the link below.';
+    form.dispatchEvent(new Event('tv:brochure-accepted', { bubbles: true }));
     download.focus();
     download.click();
   });

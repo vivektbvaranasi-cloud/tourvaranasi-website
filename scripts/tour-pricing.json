@@ -9,7 +9,7 @@
       "price": 13500,
       "unit": "per person",
       "minimumGuests": 2,
-      "includes": "Private sedan, local guides, sunrise boat ride, Aarti chairs, local rickshaw and Sarnath entrance fees.",
+      "includes": "Private sedan, local guides, sunrise boat ride, reserved ghat chairs for evening Aarti, local rickshaw and Sarnath entrance fees. Balcony viewing or Sankalp participation is quoted separately if available.",
       "extras": "Hotels, meals, entrance fees, personal expenses, tips, flights, rail tickets and optional upgrades are additional unless specified in your confirmed quotation."
     },
     {
@@ -162,7 +162,7 @@
       "price": 6500,
       "unit": "per person",
       "minimumGuests": 2,
-      "includes": "Private transport, local guide and the listed local transport, entrance and darshan arrangements. Special access is subject to temple procedures.",
+      "includes": "Private transport, local guide, listed local transfers and entrance fees. Ram Mandir darshan and official passes, when available, are free. If you request extra assistance, we confirm the service and any third-party charge with you before booking. The temple controls entry and waiting times.",
       "extras": "Hotels, meals, personal expenses, tips and optional upgrades are additional. Flights and rail tickets are excluded unless specified in your confirmed quotation."
     },
     {
@@ -171,7 +171,7 @@
       "price": 10500,
       "unit": "per person",
       "minimumGuests": 2,
-      "includes": "Private transport, local guide and the listed local transport, entrance and darshan arrangements. Special access is subject to temple procedures.",
+      "includes": "Private transport, local guide, listed local transfers and entrance fees. Ram Mandir darshan and official passes, when available, are free. If you request extra assistance, we confirm the service and any third-party charge with you before booking. The temple controls entry and waiting times.",
       "extras": "Hotels, meals, personal expenses, tips and optional upgrades are additional. Flights and rail tickets are excluded unless specified in your confirmed quotation."
     },
     {
@@ -180,7 +180,7 @@
       "price": 8500,
       "unit": "per person",
       "minimumGuests": 2,
-      "includes": "Private transport, local guide and the listed local transport, entrance and darshan arrangements. Special access is subject to temple procedures.",
+      "includes": "Private transport, local guide, listed local transfers and entrance fees. Ram Mandir darshan and official passes, when available, are free. If you request extra assistance, we confirm the service and any third-party charge with you before booking. The temple controls entry and waiting times.",
       "extras": "Hotels, meals, personal expenses, tips and optional upgrades are additional. Flights and rail tickets are excluded unless specified in your confirmed quotation."
     },
     {
@@ -198,8 +198,8 @@
       "price": 2000,
       "unit": "per person",
       "minimumGuests": 2,
-      "includes": "Guide, reserved Aarti chairs and local cycle rickshaw. Meet in the old city.",
-      "extras": "Hotel transfers, boat rides and personal Sankalp rituals are additional."
+      "includes": "Local guide, reserved chairs on the ghat and a local cycle rickshaw. Meet your guide in the old city.",
+      "extras": "Hotel transfers are extra. Balcony viewing and Sankalp participation are quoted separately, subject to availability."
     },
     {
       "url": "/tours/lucknow-tour-in-one-day/",
@@ -243,7 +243,7 @@
       "price": 17000,
       "unit": "per solo guest",
       "minimumGuests": 1,
-      "includes": "A two-day private Varanasi programme for one guest, including private car, local guide, boat ride, entrance fees and Aarti seating for the agreed programme.",
+      "includes": "A two-day private Varanasi programme for one guest, including private car, local guide, boat ride, entrance fees and reserved ghat chairs for evening Aarti. Balcony viewing or Sankalp participation is quoted separately if available.",
       "extras": "Hotels, meals, personal expenses, tips and optional upgrades are additional. Flights and rail tickets are excluded unless specified in your confirmed quotation.",
       "duration": "Two-day programme"
     },
@@ -289,7 +289,7 @@
       "price": 5200,
       "unit": "per person",
       "minimumGuests": 2,
-      "includes": "Private car, local guide, boat ride, entrance fees and Aarti seating for the listed programme. Boat operation depends on river conditions.",
+      "includes": "Private car, local guide, a sunrise boat ride, listed entrance fees and reserved ghat chairs for evening Aarti. Sunrise boats depend on river conditions. Balcony viewing or Sankalp participation is quoted separately if available.",
       "extras": "Hotels, meals, personal expenses, tips and optional upgrades are additional. Flights and rail tickets are excluded unless specified in your confirmed quotation."
     },
     {
@@ -298,7 +298,7 @@
       "price": 7875,
       "unit": "per person",
       "minimumGuests": 2,
-      "includes": "Private car, local guide, boat ride, entrance fees and Aarti seating for the listed programme. Boat operation depends on river conditions.",
+      "includes": "Private car, local guide, a sunrise boat ride, listed entrance fees and reserved ghat chairs for evening Aarti. Sunrise boats depend on river conditions. Balcony viewing or Sankalp participation is quoted separately if available.",
       "extras": "Hotels, meals, personal expenses, tips and optional upgrades are additional. Flights and rail tickets are excluded unless specified in your confirmed quotation."
     },
     {
@@ -307,7 +307,7 @@
       "price": 6800,
       "unit": "per person",
       "minimumGuests": 2,
-      "includes": "Private car, local guide, boat ride, entrance fees and Aarti seating for the listed programme. Boat operation depends on river conditions.",
+      "includes": "Private car, local guide, a sunrise boat ride, listed entrance fees and reserved ghat chairs for evening Aarti. Sunrise boats depend on river conditions. Balcony viewing or Sankalp participation is quoted separately if available.",
       "extras": "Hotels, meals, personal expenses, tips and optional upgrades are additional. Flights and rail tickets are excluded unless specified in your confirmed quotation."
     },
     {

@@ -25,6 +25,7 @@ sights:[
 ['Khusro Bagh',\`Khusro Bagh is a walled Mughal garden containing significant sandstone tombs and offers a quieter architectural visit away from the river. It works best for travellers with a full day or an overnight in Prayagraj rather than as an automatic addition to a tight Varanasi–Ayodhya road day. The open garden setting also makes midday heat relevant, so season and timing should be considered before placing it in the programme.\`]
 ],
 tours:[
+['Private day trip from Varanasi to Prayagraj','/tours/varanasi-allahabad-tour/','Return to your Varanasi hotel after visiting the Sangam with a local guide. The private boat is subject to river conditions and local permissions.'],
 ['6 Days Varanasi, Prayagraj & Ayodhya','/tours/6-days-varanasi-prayagraj-ayodhya-tour-2/','A practical three-city sacred journey with enough time for the Sangam.'],
 ['7 Days Delhi to Varanasi Sacred Journey','/tours/7-days-delhi-mathura-vrindavan-ayodhya-prayagraj-varanasi-tour/','A west-to-east route using Prayagraj naturally between Ayodhya and Varanasi.'],
 ['8 Days Varanasi to Delhi via Ayodhya & Braj','/tours/8-days-varanasi-prayagraj-ayodhya-agra-vrindavan-mathura-delhi-tour/','The longer sacred and heritage journey beginning in Varanasi.']]

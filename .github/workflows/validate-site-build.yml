@@ -64,7 +64,8 @@ jobs:
           test -f assets/images/user/guest-aarti-balcony-may-2026.webp
           test -f assets/images/user/guest-sankalp-aarti-may-2026.webp
           test -f assets/images/user/guest-sunrise-boat-music-may-2026.webp
-          grep -q "we usually prefer a balcony to a boat" blogs/post/ganga-aarti-varanasi-guide/index.html
+          grep -q "includes a reserved chair on the ghat" blogs/post/ganga-aarti-varanasi-guide/index.html
+          grep -q "separate price for your date" blogs/post/ganga-aarti-varanasi-guide/index.html
           grep -q "Manikarnika Ghat" blogs/post/sunrise-boat-ride-varanasi-guide/index.html
           grep -q "Kachori Gali" tours/varanasi-tour-in-two-days/index.html
           grep -q "temple procedures permit" tours/varanasi-tour-in-two-days/index.html
