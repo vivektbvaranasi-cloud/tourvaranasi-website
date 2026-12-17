@@ -77,13 +77,24 @@ async function existsPath(url){
 
 const redirects=await readFile('_redirects','utf8');
 const redirectSources=new Set();
+let catchAll=false, blogRewrite=false;
 for(const line of redirects.split(/\r?\n/)){
   const clean=line.trim();
   if(!clean||clean.startsWith('#')) continue;
   const parts=clean.split(/\s+/);
   if(parts.length<2) continue;
+  // Earlier rewrites can intercept a perfectly valid redirect.
+  if(catchAll) errors.push(`Unreachable route after catch-all: ${parts[0]}`);
+  if(parts[0]==='/*') catchAll=true;
+  if(parts[0].startsWith('/blogs/post/:slug')) blogRewrite=true;
   const status=parts.find(p=>/^30[12378]!?$/.test(p));
-  if(status) redirectSources.add(redirectSourcePath(parts[0]));
+  if(status){
+    redirectSources.add(redirectSourcePath(parts[0]));
+    if(blogRewrite && /^\/blogs\/post\/[^/]+\/?$/.test(parts[0]))
+      errors.push(`Move ${parts[0]} before the generic blog rewrite.`);
+    if(parts[1].startsWith('/') && !parts[1].includes(':') && !(await existsPath(new URL(parts[1],SITE))))
+      errors.push(`Missing redirect destination: ${parts[0]} to ${parts[1]}`);
+  }
 }
 
 const files=await walk();

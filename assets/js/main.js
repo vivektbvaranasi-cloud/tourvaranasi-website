@@ -1,6 +1,12 @@
 (function () {
   const WA_BASE = 'https://wa.me/917457905011';
-  const WA_MESSAGE = 'Hello Tour Varanasi, I am planning a private journey to Varanasi. Please help me with an itinerary and quotation.';
+  // Use only the published heading, never form answers or query parameters.
+  const WA_SUBJECT = (document.querySelector('#tour-price, form[name="destination-enquiry"]') || /^\/(?:destinations|blogs\/post|travel-guide)\/[^/]+\//.test(location.pathname))
+    ? document.querySelector('h1')?.textContent.replace(/\s+/g, ' ').trim()
+    : '';
+  const WA_MESSAGE = WA_SUBJECT
+    ? `Hello Tour Varanasi, I am interested in “${WA_SUBJECT}”. Please share availability and a quotation.`
+    : 'Hello Tour Varanasi, please help me plan a private journey and share a quotation.';
   const WA = WA_BASE + '?text=' + encodeURIComponent(WA_MESSAGE);
   const EMAIL = 'mailto:tours@tourvaranasi.com';
   const PMJ = '/plan-my-journey/';
@@ -230,7 +236,9 @@
       let hasDraft = false;
       try {
         const url = new URL(link.href, window.location.origin);
-        hasDraft = url.hostname === 'wa.me' && url.pathname === '/917457905011' && !!url.searchParams.get('text')?.trim();
+        const draft = url.searchParams.get('text')?.trim();
+        hasDraft = url.hostname === 'wa.me' && url.pathname === '/917457905011' && !!draft
+          && draft !== 'Hello Tour Varanasi, I would like to plan a journey.';
       } catch (_) {}
       if (!hasDraft) link.href = WA;
       link.target = '_blank';

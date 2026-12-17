@@ -71,3 +71,10 @@ let html = clear(fs.readFileSync(thanks, 'utf8'));
 if (!/<main class="thankyou"[^>]*>/.test(html)) throw new Error('Missing thank-you page layout');
 html = html.replace(/<main class="thankyou"[^>]*>/, tag => tag + start + receipts.join('\n') + end);
 fs.writeFileSync(thanks, withCss(html));
+
+// Finish the itinerary pages after all forms and pricing are present. Both CI and
+// production run this step immediately before fingerprinting the static assets.
+await import('./guide-discovery.mjs');
+await import('./guest-stories.mjs');
+await import('./seasonal-search.mjs');
+await import('./tour-planner.mjs');

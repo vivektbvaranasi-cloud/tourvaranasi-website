@@ -73,6 +73,10 @@ function addNearArticleStart(html, slug, block, afterQuickAnswer) {
 const sarnathTour = '/tours/varanasi-sarnath-tour/';
 const sarnathPickupMessage = 'Please check a private half-day Sarnath trip from my hotel. Hotel or area: __. Date: __. Guests: __. I need to be back by: __. Please confirm the pickup point, return time and price.';
 const sarnathWhatsApp = 'https://wa.me/917457905011?text=' + encodeURIComponent(sarnathPickupMessage);
+const sarnathPlanner = (await readFile('scripts/partials/sarnath-planner.inc', 'utf8'))
+  .replaceAll('{{minimum}}', '₹' + formatTourPrice(sarnathTour, 2))
+  .replaceAll('{{wa}}', esc(sarnathWhatsApp));
+
 const aartiTour = '/tours/evening-prayer-ceremony/';
 const durations = [
   ['One day', 'one-day', 'For a full day in the city, from sunrise to evening Aarti.'],
@@ -99,8 +103,7 @@ const priority = [
   },
   {
     path:P.sarnath,key:'SARNATH', afterQuickAnswer:true,
-    body:box('Private Sarnath visit options',
-      `<p><strong>Private half-day Sarnath tour from ₹${formatTourPrice(sarnathTour, 2)} for two.</strong> The starting price includes GST, a private sedan, a local guide and the listed entrance fees. Allow about 2½ hours at Sarnath plus the drive each way. <a href="#sarnath-pickup">Check the pickup and return times for your hotel area</a>.</p><p><a href="${sarnathWhatsApp}">Ask on WhatsApp about pickup from my hotel on my date</a> or <a href="${sarnathTour}">see the Sarnath itinerary and inclusions</a>.</p>`)
+    body:sarnathPlanner
   },
   {
     path:P.aarti,key:'AARTI', afterQuickAnswer:true,
@@ -168,6 +171,9 @@ for (const page of priority) {
   const before = html;
   if (page.title) html = metadata(html, page.title, page.description);
   html = addNearArticleStart(html, page.key, page.body, page.afterQuickAnswer);
+  if (page.path === P.sarnath && !html.includes('/assets/js/sarnath-planner.js')) {
+    html = html.replace('</head>', '<link rel="stylesheet" href="/assets/css/sarnath-planner.css"/><script src="/assets/js/sarnath-planner.js" defer></script></head>');
+  }
   html = ensureStyle(html);
   if (html !== before) { await writeFile(page.path, html); changed.push(page.path); }
 }

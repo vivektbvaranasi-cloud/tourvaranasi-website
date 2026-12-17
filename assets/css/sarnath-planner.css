@@ -1,0 +1,44 @@
+#tv-sarnath{--walnut:#432f23;--clay:#9c522d;--deep:#184b3e;--line:#e2dacf;--dim:#62584d;max-width:980px;margin:28px auto;background:#fff;text-align:left;color:var(--walnut);border:1px solid var(--line);border-radius:18px;font:15px/1.5 var(--sans,Arial,sans-serif);overflow:hidden;box-shadow:0 12px 34px #47332509}
+#tv-sarnath *{box-sizing:border-box}
+#tv-sarnath p,#tv-sarnath h2{margin:0;padding:0;letter-spacing:normal;text-align:left}
+#tv-sarnath .sp-top{padding:26px 30px 21px}
+#tv-sarnath .sp-kicker{font:700 10px/1.45 var(--sans,Arial,sans-serif);letter-spacing:.16em;text-transform:uppercase;color:var(--clay)}
+#tv-sarnath h2{font:600 clamp(30px,4.2vw,40px)/1.16 var(--serif,Georgia,serif);letter-spacing:-.025em;color:var(--walnut);margin:5px 0 7px}
+#tv-sarnath p{font:400 14px/1.55 var(--sans,Arial,sans-serif);color:var(--dim)}
+#tv-sarnath .sp-panels{display:grid;grid-template-columns:1fr 1fr;gap:28px;padding:0 30px}
+#tv-sarnath .sp-in{display:grid;min-width:0;grid-template-columns:1.23fr 1fr;align-content:start;gap:13px}
+#tv-sarnath label{display:block;min-width:0;font-size:13px;line-height:1.45;font-weight:600;color:var(--walnut)}
+#tv-sarnath label span{font-weight:400;color:var(--dim);font-size:12px}
+#tv-sarnath input,#tv-sarnath select{display:block;min-width:0;width:100%;max-width:100%;height:45px;line-height:1.3;padding:0 8px;background:#fffcf8;color:#37291f;border:1px solid #d3cabe;border-radius:8px;font:400 16px/1.3 var(--sans,Arial,sans-serif);margin:5px 0 0}
+#tv-sarnath :is(input,select,a,summary):focus-visible{outline:3px solid #bf7735;outline-offset:3px}
+#tv-sarnath .sp-wide{grid-column:1/-1}
+#tv-sarnath #sp-meet{font-size:13px}
+#tv-sarnath .sp-result{background:#f1f5ef;border:1px solid #dce6d9;border-radius:12px;display:flex;flex-direction:column;justify-content:space-between;gap:13px;min-width:0;padding:23px}
+#tv-sarnath .sp-result .sp-kicker{color:var(--deep)}
+#tv-sarnath #sp-time{color:var(--deep);font:600 clamp(23px,3vw,32px)/1.2 var(--serif,Georgia,serif);letter-spacing:-.025em;margin:8px 0 3px}
+#tv-sarnath #sp-range{font-size:12px}
+#tv-sarnath :is(#sp-fit,#sp-museum){font-size:13px;margin-top:12px;color:#294f40}
+#tv-sarnath .sp-result p.sp-warn{color:#753811!important;background:#fef2db;padding:8px 11px;border-left:3px solid #c28346;border-radius:2px}
+#tv-sarnath .sp-cost{border-top:1px solid #cfdbce;padding-top:13px;color:var(--deep)}
+#tv-sarnath .sp-cost strong{font-size:17px;font-weight:700;color:var(--deep)}
+#tv-sarnath .sp-cost p{font-size:13px;margin-top:4px}
+#tv-sarnath .sp-bottom{display:flex;gap:15px;justify-content:space-between;align-items:center;padding:22px 30px 18px;flex-wrap:wrap}
+#tv-sarnath a.sp-go{display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;background:var(--deep)!important;color:#fff!important;padding:15px 22px;border:0;border-radius:9px;font:600 14px/1.4 var(--sans,Arial,sans-serif);text-decoration:none}
+#tv-sarnath .sp-go:hover{filter:brightness(1.14)}
+#tv-sarnath .sp-go[aria-disabled]{opacity:.52;cursor:not-allowed}
+#tv-sarnath .sp-hint{margin-top:7px;font-size:11.5px;color:var(--dim)}
+#tv-sarnath a.sp-details{font-size:14px;text-decoration:underline;text-underline-offset:4px;color:var(--clay)}
+#tv-sarnath .sp-words{border-top:1px solid var(--line);padding:13px 30px 14px;margin:0;font-size:13px;color:var(--dim)}
+#tv-sarnath summary{cursor:pointer;font-weight:600}
+#tv-sarnath #sp-message{white-space:pre-line;margin-top:10px}
+@media(max-width:740px){
+#tv-sarnath .sp-top{padding:20px 18px 16px}
+#tv-sarnath .sp-panels{grid-template-columns:1fr;gap:15px;padding:0 18px}
+#tv-sarnath .sp-result{padding:16px}
+#tv-sarnath .sp-bottom{padding:16px 18px;display:grid;justify-content:stretch;text-align:center}
+#tv-sarnath .sp-words{padding:13px 18px}
+#tv-sarnath .sp-in{gap:11px}
+#tv-sarnath a.sp-go{padding:14px 9px}
+#tv-sarnath{margin:14px auto}
+}
+@media(max-width:370px){#tv-sarnath label span{display:none}#tv-sarnath .sp-in{grid-template-columns:1.4fr 1fr}#tv-sarnath input,#tv-sarnath select{padding:0 3px}}

@@ -25,6 +25,13 @@
 /blogs/post/varanasi-for-foreigners /blogs/post/Varanasi-for-Foreigners/ 301!
 /blogs/post/varanasi-for-foreigners/ /blogs/post/Varanasi-for-Foreigners/ 301!
 /blogs/post/dev-diwali-2025-in-varanasi-top-attractions-and-events-you-cant-miss /blogs/post/dev-diwali-in-varanasi/ 301!
+/tours/4-days-delhi-agra-mathura-vrindavan-tour/ /tours/5-days-delhi-agra-mathura-vrindavan-tour/ 301!
+/tours/6-days-delhi-agra-mathura-vrindavan-ayodhya-tour/ /tours/7-days-delhi-agra-mathura-vrindavan-ayodhya-tour/ 301!
+/tours/7-days-delhi-mathura-vrindavan-ayodhya-prayagraj-varanasi-tour/ /tours/8-days-delhi-mathura-vrindavan-ayodhya-prayagraj-varanasi-tour/ 301!
+/tours/8-days-delhi-mathura-vrindavan-agra-ayodhya-prayagraj-varanasi-tour/ /tours/9-days-delhi-mathura-vrindavan-agra-ayodhya-prayagraj-varanasi-tour/ 301!
+/tours/8-days-varanasi-prayagraj-ayodhya-agra-vrindavan-mathura-delhi-tour/ /tours/9-days-varanasi-prayagraj-ayodhya-agra-vrindavan-mathura-delhi-tour/ 301!
+/blogs/post/dev-diwali-in-varanasi-in-2025/index.html /blogs/post/dev-diwali-in-varanasi/ 301!
+/blogs/post/dev-diwali-in-varanasi-in-2025 /blogs/post/dev-diwali-in-varanasi/ 301!
 /blogs/post/Varanasi-for-Foreigners/ /blogs/post/Varanasi-for-Foreigners/index.html 200!
 /blogs/post/:slug/ /blogs/post/:slug/index.html 200
 /blogs/post/:slug /blogs/post/:slug/index.html 200
@@ -45,12 +52,5 @@
 /gallery/ /gallery/index.html 200!
 /plan-my-journey/ /plan-my-journey/index.html 200!
 /service-standards/ /service-standards/index.html 200!
-/* /404.html 404
 
-/tours/4-days-delhi-agra-mathura-vrindavan-tour/ /tours/5-days-delhi-agra-mathura-vrindavan-tour/ 301!
-/tours/6-days-delhi-agra-mathura-vrindavan-ayodhya-tour/ /tours/7-days-delhi-agra-mathura-vrindavan-ayodhya-tour/ 301!
-/tours/7-days-delhi-mathura-vrindavan-ayodhya-prayagraj-varanasi-tour/ /tours/8-days-delhi-mathura-vrindavan-ayodhya-prayagraj-varanasi-tour/ 301!
-/tours/8-days-delhi-mathura-vrindavan-agra-ayodhya-prayagraj-varanasi-tour/ /tours/9-days-delhi-mathura-vrindavan-agra-ayodhya-prayagraj-varanasi-tour/ 301!
-/tours/8-days-varanasi-prayagraj-ayodhya-agra-vrindavan-mathura-delhi-tour/ /tours/9-days-varanasi-prayagraj-ayodhya-agra-vrindavan-mathura-delhi-tour/ 301!
-/blogs/post/dev-diwali-in-varanasi-in-2025/index.html /blogs/post/dev-diwali-in-varanasi/ 301!
-/blogs/post/dev-diwali-in-varanasi-in-2025 /blogs/post/dev-diwali-in-varanasi/ 301!
+/* /404.html 404

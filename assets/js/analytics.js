@@ -6,15 +6,26 @@
   const CONSENT_KEY = 'tv.analytics-consent.v1';
   const SESSION_KEY = 'tv.enquiry-source.v1';
   const FORM_NAMES = new Set(['one-day-tour-enquiry', 'journey-enquiry', 'plan-my-journey', 'destination-enquiry', 'sacred-tour-enquiry', 'service-standards-enquiry']);
+  // Generated at build time. Unknown paths can contain private data, especially on 404s.
+  const PUBLIC_PATHS = new Set(/* TV_PUBLIC_PATHS */ []);
+  const currentPage = path(window.location.pathname);
   let enabled = false;
   let consent = '';
   let context;
   function read(storage, key) { try { return window[storage].getItem(key); } catch (_) { return null; } }
   function write(storage, key, value) { try { window[storage].setItem(key, value); } catch (_) {} }
   function path(value) {
-    if (!value) return '';
-    try { const url = new URL(value, window.location.origin); return url.origin === window.location.origin ? url.pathname : ''; }
-    catch (_) { return ''; }
+    if (typeof value !== 'string' || !value) return '';
+    try {
+      const url = new URL(value, window.location.origin);
+      if (url.origin !== window.location.origin || url.username || url.password) return '';
+      const route = url.pathname.replace(/\/index\.html$/, '/').replace(/\/?$/, '/');
+      return PUBLIC_PATHS.has(route) ? route : '';
+    } catch (_) { return ''; }
+  }
+  function guide(value) {
+    const route = path(value);
+    return /^\/(?:blogs\/post|travel-guide)\/[^/]+\/$/.test(route) ? route : '';
   }
   function domain(value) { try { return new URL(value).hostname; } catch (_) { return ''; } }
   function campaign(value) { return /^[a-zA-Z0-9 _.-]{1,100}$/.test(value || '') ? value : ''; }
@@ -24,42 +35,46 @@
     return '';
   }
   function getContext() {
-    const current = window.location.pathname;
     const now = Date.now();
     let saved;
     try { saved = JSON.parse(read('sessionStorage', SESSION_KEY) || 'null'); } catch (_) {}
     const params = new URLSearchParams(window.location.search);
     const source = campaign(params.get('utm_source')), medium = campaign(params.get('utm_medium')), name = campaign(params.get('utm_campaign'));
     const newCampaign = source && saved && (source !== saved.utm_source || medium !== saved.utm_medium || name !== saved.utm_campaign);
-    if (!saved || !saved.updated || now - saved.updated > 30 * 60 * 1000 || newCampaign) {
-      saved = { landing_page: current, referring_domain: domain(document.referrer),
-        utm_source: source, utm_medium: medium, utm_campaign: name, previous_page: '' };
+    if (!saved || !Number.isFinite(saved.updated) || now - saved.updated > 30 * 60 * 1000 || newCampaign) {
+      // A fresh tab or blocked storage can still have an immediate same-site referrer.
+      const from = !saved && !source ? guide(document.referrer) : '';
+      saved = { landing_page: currentPage, referring_domain: domain(document.referrer),
+        utm_source: source, utm_medium: medium, utm_campaign: name, previous_page: '', referring_guide: from };
     } else {
-      saved.previous_page = saved.last_page !== current ? path(saved.last_page) : saved.previous_page;
+      saved.previous_page = path(saved.last_page !== currentPage ? saved.last_page : saved.previous_page);
     }
+    saved.referring_guide = guide(currentPage) || guide(saved.referring_guide) || guide(saved.previous_page);
     saved.updated = now;
-    saved.last_page = current;
+    saved.last_page = currentPage;
     write('sessionStorage', SESSION_KEY, JSON.stringify(saved));
     return saved;
   }
   function attribution() {
+    const host = context.referring_domain;
     return {
-      source_page: window.location.pathname,
+      source_page: currentPage,
       landing_page: path(context.landing_page),
-      enquiry_origin_page: window.location.pathname === '/plan-my-journey/' ? path(context.previous_page) || path(context.landing_page) : window.location.pathname,
-      referring_domain: context.referring_domain || '',
+      enquiry_origin_page: currentPage === '/plan-my-journey/' ? path(context.previous_page) || path(context.landing_page) : currentPage,
+      referring_guide: context.referring_guide,
+      referring_domain: typeof host === 'string' && host === domain('https://' + host) ? host : '',
       utm_source: campaign(context.utm_source), utm_medium: campaign(context.utm_medium), utm_campaign: campaign(context.utm_campaign)
     };
   }
   function activate() {
-    if (enabled || !measurementId || consent !== 'granted') return;
+    if (!currentPage || enabled || !measurementId || consent !== 'granted') return;
     enabled = true;
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
     window.gtag('config', measurementId, {
       send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false,
-      page_location: window.location.origin + window.location.pathname,
+      page_location: window.location.origin + currentPage,
       page_referrer: domain(document.referrer) ? 'https://' + domain(document.referrer) + '/' : ''
     });
     const script = document.createElement('script');
@@ -72,8 +87,8 @@
     // Never pass form answers, contact information or full query strings to GA.
     if (!enabled || consent !== 'granted') return;
     window.gtag('event', name, Object.assign({
-      send_to: measurementId, transport_type: 'beacon', page_path: window.location.pathname,
-      page_location: window.location.origin + window.location.pathname
+      send_to: measurementId, transport_type: 'beacon', page_path: currentPage,
+      page_location: window.location.origin + currentPage
     }, attribution(), details || {}));
   }
   function consentControls() {
@@ -118,6 +133,7 @@
     });
   }
   function locationOf(link) {
+    if (link.closest('[data-enquiry-location="tour-builder"]')) return 'tour_builder';
     if (link.closest('[data-enquiry-location="december-itinerary"]')) return 'december_itinerary';
     if (link.closest('.tv-whatsapp-float')) return 'floating_button';
     if (link.closest('footer, .tv-footer, .tvf-footer')) return 'footer';
@@ -184,14 +200,28 @@
       if (!accepted) buttons.forEach(b => { b.disabled = false; });
     }
   }
-  function init() {
+  function refreshSources() {
     context = getContext();
-    consent = read('localStorage', CONSENT_KEY) || '';
-    consentControls(); activate();
     document.querySelectorAll('form').forEach(function (form) {
       const name = form.getAttribute('name');
       if (FORM_NAMES.has(name) || name === 'itinerary-downloads') fillSource(form);
     });
+  }
+  function init() {
+    refreshSources();
+    // A back/forward cache restore bypasses DOMContentLoaded.
+    window.addEventListener('pageshow', event => {
+      if (!event.persisted) return;
+      refreshSources();
+      // A choice made on another page also applies to a cached document.
+      const choice = read('localStorage', CONSENT_KEY) || '';
+      if (choice === consent) return;
+      consent = choice;
+      if (consent === 'granted') activate();
+      else if (enabled) { window['ga-disable-' + measurementId] = true; window.location.reload(); }
+    });
+    consent = read('localStorage', CONSENT_KEY) || '';
+    consentControls(); activate();
     document.addEventListener('tv:brochure-accepted', function (event) {
       const form = event.target;
       if (!(form instanceof HTMLFormElement) || form.getAttribute('name') !== 'itinerary-downloads') return;
@@ -201,6 +231,7 @@
         emit('brochure_request', { tour_city: city, duration_days: days });
       }
     });
+    const drafts = new WeakMap();
     document.addEventListener('click', function (event) {
       const link = event.target.closest && event.target.closest('a');
       if (!link) return;
@@ -208,12 +239,17 @@
       try { url = new URL(link.href, window.location.origin); } catch (_) { return; }
       if (url.hostname === 'wa.me' && url.pathname === '/917457905011') {
         // Include only the public page path, never URL query parameters or form values.
-        const base = url.searchParams.get('text') || 'Hello Tour Varanasi, please help me plan my journey.';
-        if (!base.includes('\nPage: ')) {
+        const last = drafts.get(link);
+        const base = (last && last.href === link.href ? last.base : url.searchParams.get('text'))
+          || 'Hello Tour Varanasi, please help me plan my journey.';
+        if (currentPage && !base.includes('\nPage: ')) {
           const label = whatsappSource();
-          const message = base + '\nPage: ' + window.location.origin + window.location.pathname;
+          const from = context.referring_guide;
+          const message = base + '\nPage: ' + window.location.origin + currentPage
+            + (from && from !== currentPage ? '\nGuide: ' + from : '');
           url.searchParams.set('text', label ? message + '\nFound via: ' + label : message);
           link.href = url.href;
+          drafts.set(link, { href: link.href, base });
         }
         emit('whatsapp_click', { link_location: locationOf(link), contact_method: 'whatsapp' });
       }

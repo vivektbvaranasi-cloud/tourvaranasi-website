@@ -1,0 +1,128 @@
+/* The catalogue retains its itinerary links without JavaScript. */
+#build-your-tour {
+  --pine: #124e4d;
+  --ink-bp: #172e2a;
+  --edge: #cadad5;
+  padding: clamp(42px, 5vw, 80px) 0;
+  scroll-margin-top: 84px;
+  color: var(--ink-bp);
+  font: 16px/1.55 Inter, sans-serif;
+}
+#build-your-tour [hidden], #build-your-tour :is(#bp-conditions,#bp-error,#bp-status):empty,
+#build-your-tour:not(.bp-ready) input[type="radio"] { display:none }
+#build-your-tour *, #build-your-tour *::before { box-sizing: border-box }
+#build-your-tour .container { max-width: 1176px }
+#build-your-tour h2, #build-your-tour h3, .bp-heading strong {
+  font: 500 clamp(33px,4vw,52px)/1.11 Ysabeau, Georgia, serif;
+  color: var(--ink-bp) !important;
+  margin: 0;
+  letter-spacing: -.028em;
+}
+#build-your-tour h3, .bp-heading strong { font-size:clamp(26px,2.5vw,32px) }
+#build-your-tour p { margin: 0; color:#344943 !important; line-height:1.55 }
+#build-your-tour a { color:var(--pine); text-decoration:underline; text-underline-offset:4px; font-weight:600 }
+#build-your-tour :focus-visible { outline: 3px solid #aa5e0b; outline-offset:3px }
+.bp-intro { margin-bottom:1.6rem; text-align:center }
+#build-your-tour .bp-intro p { margin-top:12px }
+.bp-kicker, #bp-days li span { display:block; color:var(--pine); text-transform:uppercase; font-size:12px; font-weight:600; letter-spacing:.13em; margin-bottom:6px }
+.bp-options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px }
+.bp-option {
+  display:flex; flex-direction:column;
+  border:1px solid var(--edge);
+  border-radius:14px;
+  background:white;
+  overflow:hidden;
+}
+.bp-option.bp-active { background:#e8f5f0; border-color:var(--pine); box-shadow:0 0 0 1px var(--pine) }
+.bp-option label { display:flex; flex:1; flex-direction:column; padding:0 20px; gap:9px; margin:0 }
+.bp-ready .bp-option label { cursor:pointer }
+.bp-option img { display:block; width:calc(100% + 40px); max-width:none; height:clamp(104px,10vw,146px); object-fit:cover; margin:0 -20px 6px }
+.bp-option .bp-copy { flex:1; font-size:15px; line-height:1.48 }
+.bp-heading { display:flex; align-items:center; gap:9px }
+.bp-heading span { margin-left:auto; font-weight:600; font-size:13px; color:var(--pine) }
+#build-your-tour input:is([type="radio"],[type="checkbox"]) { accent-color:var(--pine); width:19px; height:19px; flex-shrink:0; margin:0 }
+.bp-rate { font-weight:600 }
+#build-your-tour small { color:#425c55; font-weight:400; font-size:13px }
+.bp-option a { align-self:flex-start; margin:0 20px; padding:10px 0 15px; font-size:14px }
+.bp-columns { display:grid; grid-template-columns:minmax(0,.92fr) minmax(0,1fr); gap:clamp(22px,4.5vw,72px); margin-top:34px }
+.bp-controls, .bp-route { min-width:0; display:flex; flex-direction:column; gap:16px }
+.bp-controls { border-right:1px solid var(--edge); padding-right:clamp(24px,4.5vw,72px) }
+.bp-pair, .bp-download { display:grid; grid-template-columns:minmax(0,1fr) 32%; gap:12px; align-items:end }
+.bp-download { grid-template-columns:minmax(0,1fr) auto }
+.bp-columns label { display:block; min-width:0; font-size:15px; font-weight:600; line-height:1.45; letter-spacing:normal; text-transform:none }
+.bp-columns .bp-check { display:flex; gap:10px; align-items:center; cursor:pointer }
+.bp-columns :is(input:not([type=checkbox]),select) {
+  font:400 16px/1.25 Inter, sans-serif;
+  width:100%; min-width:0; max-width:100%; height:48px;
+  padding:8px 10px;
+  color:var(--ink-bp); background:white; margin:6px 0 0;
+  border:1px solid #879d95; border-radius:6px;
+}
+.bp-summary { padding:17px 20px; border-radius:9px; background:#e3f3ee; color:var(--pine) }
+.bp-summary strong { display:block; font-size:clamp(19px,2vw,24px); line-height:1.35 }
+#bp-maths { font-size:15px }
+#bp-error, #build-your-tour #bp-status { color:#862718 !important; font-size:15px; font-weight:600 }
+#build-your-tour .bp-fine { font-size:14px; color:#435650 !important; line-height:1.55 }
+#bp-days { margin:0; padding:0 0 0 7px; list-style:none }
+#bp-days li { position:relative; font-size:15px; line-height:1.52; color:var(--ink-bp) !important; padding:0 0 17px 22px; border-left:1px solid #97b7b0 }
+#bp-days li:last-child { border-color:transparent; padding-bottom:0 }
+#bp-days li::before { content:""; position:absolute; left:-6px; top:3px; width:11px; height:11px; border-radius:50%; background:var(--pine) }
+#bp-days li span { margin:0 0 2px }
+#bp-days li strong { font-size:17px; display:block; font-weight:600; margin-bottom:3px }
+#build-your-tour #bp-conditions { font-size:14px; background:#fbf1df; padding:10px 14px; border-left:3px solid #ad7a36; color:#5a3f1b !important }
+#build-your-tour #bp-enquire, #bp-pdf {
+  display:flex; align-items:center; justify-content:center; text-align:center;
+  font:600 15px/1.4 Inter,sans-serif;
+  padding:10px 18px; min-height:48px; border-radius:7px; cursor:pointer;
+  text-decoration:none; letter-spacing:normal; text-transform:none;
+  color:white!important; -webkit-text-fill-color:white!important;
+  background:var(--pine); border:1px solid var(--pine);
+}
+#build-your-tour #bp-enquire:hover { background:#0a3938 }
+#bp-pdf { background:white; color:var(--pine)!important; -webkit-text-fill-color:var(--pine)!important }
+#bp-pdf:hover { background:#e8f5f0 }
+#bp-pdf:disabled,#bp-enquire[aria-disabled=true] { opacity:.55; pointer-events:none }
+#bp-local { margin-top:-8px }
+#build-your-tour .bp-more { margin-top:32px; text-align:center }
+@media(max-width:900px) {
+  .bp-option label { padding:0 13px }
+  .bp-option a { margin:0 13px }
+  .bp-option img { width:calc(100% + 26px); margin:0 -13px 6px }
+  .bp-heading { flex-wrap:wrap; gap:5px 8px }
+  .bp-heading span { flex-basis:100% }
+  .bp-options { gap:12px }
+  .bp-download { grid-template-columns:1fr }
+}
+@media(max-width:760px) {
+  .bp-columns { grid-template-columns:1fr; gap:25px; margin-top:26px }
+  .bp-controls { border-right:none; padding-right:0 }
+  .bp-heading strong { font-size:23px }
+  #build-your-tour .bp-intro { text-align:left; margin-bottom:20px }
+  .bp-options { grid-template-columns:1fr; gap:10px }
+  .bp-option { position:relative; padding-left:23%; border-radius:9px }
+  .bp-option img { position:absolute; left:0; top:0; width:23%; height:100%; margin:0 }
+  .bp-option label { padding:12px 12px 0; gap:5px }
+  .bp-option:nth-child(2) img { object-position:32% center }
+  .bp-heading span { flex-basis:auto; font-size:12px; margin-left:0 }
+  .bp-option .bp-copy { font-size:14px }
+  .bp-option a { margin:0 12px; padding:8px 0 13px; font-size:13px }
+  .bp-rate { font-size:15px }
+  #build-your-tour .bp-more { text-align:left }
+}
+@media(max-width:385px) {
+  .bp-option { padding-left:0 }
+  .bp-option img { display:none }
+  .bp-pair { grid-template-columns:minmax(0,1fr) 28% }
+}
+
+/* Keep the longer catalogue titles and their price rows within the same column. */
+.all-journeys .compact-grid a[data-tv-price-card] {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  gap:6px 12px;
+  min-width:0;
+}
+.all-journeys .compact-grid a .tv-card-price { grid-column:1/-1; margin:0; border:none; padding:0 }
+@media(max-width:520px) {
+  .all-journeys .compact-grid a[data-tv-price-card] { grid-template-columns:minmax(0,1fr) }
+}

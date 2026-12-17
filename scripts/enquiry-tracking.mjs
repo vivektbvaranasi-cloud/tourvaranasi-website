@@ -26,15 +26,21 @@ for (const file of files) {
 }
 // main.js enhances the About form after load; register those fields too.
 ['accommodation-required','special-requirements'].forEach(f=>union['journey-enquiry'].add(f));
+// Put the public route list in the shared, versioned JS once, not into every HTML page.
+const published = [];
 let pages=0, forms=0;
 for (const file of files) {
   let html=fs.readFileSync(file,'utf8');
-  if (!/<body\b/i.test(html) || !html.includes('/assets/js/main.js')) continue;
+  // The tour and experience catalogues have their own navigation script.
+  const catalogue = file === 'tours/index.html' || file === 'experiences/index.html';
+  if (!/<body\b/i.test(html) || (!catalogue && !html.includes('/assets/js/main.js'))) continue;
+  const route='/' + file.replaceAll(path.sep,'/').replace(/index\.html$/,'');
+  if (/^\/(?:[a-z0-9_-]+\/)*$/i.test(route)) published.push(route);
+  const guide = /^\/(?:blogs\/post|travel-guide)\/[a-z0-9_-]+\/$/i.test(route) ? route : '';
   html=html.replace(/<form\b([^>]*)>([\s\S]*?)<\/form>/gi,(whole,attrs,body)=>{
     const name=formName(attrs); if (!union[name]) return whole;
     const present=new Set(fieldNames(body));
-    const route='/' + file.replaceAll(path.sep,'/').replace(/index\.html$/,'');
-    const hidden=[...union[name]].filter(f=>!present.has(f)).map(f=>`<input type="hidden" name="${f}" value="${f==='source_page'?route:''}"/>`).join('');
+    const hidden=[...union[name]].filter(f=>!present.has(f)).map(f=>`<input type="hidden" name="${f}" value="${f==='source_page'?route:f==='referring_guide'?guide:''}"/>`).join('');
     forms++; return `<form${attrs}>${body}${hidden}</form>`;
   });
   html=html.replace(/<script[^>]*\bid="tv-analytics-config"[^>]*>[\s\S]*?<\/script>\s*/gi,'')
@@ -43,4 +49,9 @@ for (const file of files) {
   html=html.replace(/<\/body>/i,scripts+'</body>');
   fs.writeFileSync(file,html); pages++;
 }
+const scriptFile = 'assets/js/analytics.js';
+const script = fs.readFileSync(scriptFile, 'utf8');
+const routes = /\/\* TV_PUBLIC_PATHS \*\/ \[[^\]]*\]/;
+if (!published.length || !routes.test(script)) throw new Error('Missing enquiry attribution routes');
+fs.writeFileSync(scriptFile, script.replace(routes, '/* TV_PUBLIC_PATHS */ ' + JSON.stringify(published.sort())));
 console.log(`Enquiry attribution registered on ${forms} forms; tracking included on ${pages} pages. GA4 ${measurementId?'configured':'awaiting measurement ID'}.`);
