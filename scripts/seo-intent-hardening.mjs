@@ -1,3 +1,4 @@
+import { guideSuggestions } from './varanasi-guides-dec-2026.mjs';
 import { readFile, writeFile } from 'node:fs/promises';
 
 const pages = [
@@ -230,7 +231,7 @@ function ensureToursPlanningStyles(html, config) {
 }
 
 let changed = 0;
-for (const config of [...pages, ...planningPages]) {
+for (const config of [...pages, ...planningPages, ...guideSuggestions]) {
   const before = await readFile(config.path, 'utf8');
   let html = before;
   if (config.title) {
