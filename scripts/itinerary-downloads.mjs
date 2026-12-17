@@ -78,3 +78,6 @@ await import('./guide-discovery.mjs');
 await import('./guest-stories.mjs');
 await import('./seasonal-search.mjs');
 await import('./tour-planner.mjs');
+await import('./home-photos.mjs');
+await import('./photo-directories.mjs');
+await import('./story-photos.mjs');

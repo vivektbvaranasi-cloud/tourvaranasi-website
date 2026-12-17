@@ -1,0 +1,56 @@
+/* Keep titles, prices and controls independent of the accessible photograph. */
+body [data-story-cover] > .story-scene {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+body [data-story-cover]::before {
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(90deg,rgba(14,26,23,.48),transparent 82%),
+              linear-gradient(0deg,rgba(14,24,20,.57),transparent 80%) !important;
+}
+body [data-story-cover] > :is(.copy, .destination-hero-inner) { position: relative; z-index: 2; }
+@media (max-width: 760px) {
+  body .page-hero .frame[data-story-cover],
+  body .tour-detail-hero[data-story-cover] {
+    display: block !important;
+    background-color: #123c39 !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+  }
+  body [data-story-cover]::before { display: none !important; }
+  body [data-story-cover] > .story-scene {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/10;
+    max-height: 370px;
+  }
+  body .page-hero .frame[data-story-cover] > .copy,
+  body .tour-detail-hero[data-story-cover] > .destination-hero-inner {
+    margin: 0 !important;
+    padding: 24px 22px 28px !important;
+    width: 100% !important;
+    max-width: none !important;
+    box-sizing: border-box;
+  }
+  body [data-story-cover] :is(.copy, .destination-hero-inner) h1 {
+    font-size: clamp(30px, 8vw, 40px) !important;
+    line-height: 1.08 !important;
+    margin: 12px 0 16px !important;
+    text-shadow: none !important;
+  }
+  body [data-story-cover] :is(.copy, .destination-hero-inner) p { font-size: 16px !important; text-shadow: none !important; }
+}
+/* The subject in these photographs is on the left. */
+@media (min-width: 960px) {
+  body .page-hero .frame[data-story-cover="right"] > .copy {
+    width: min(610px, 46vw) !important;
+    margin-left: auto !important;
+    margin-right: max(36px, calc((100vw - 1180px)/2 + 28px)) !important;
+  }
+  body .page-hero [data-story-cover="right"]::before {
+    background: linear-gradient(270deg,rgba(11,28,25,.82),rgba(11,28,25,.5) 45%,transparent 80%) !important;
+  }
+}

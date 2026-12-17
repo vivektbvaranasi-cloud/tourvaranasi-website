@@ -1,0 +1,170 @@
+/* Directory pages share the palette of the journey pages. A few full-width
+   illustrations punctuate two readable columns of numbered entries. */
+body[data-directory] :is(.blog-hub-grid, .experience-grid) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 0 clamp(1.5rem, 4vw, 4rem);
+  align-items: stretch;
+}
+body[data-directory] :is(.blog-hub-grid, .experience-grid) > :is(.blog-hub-card, .experience-card) {
+  display: grid;
+  position: relative;
+  grid-template-columns: 2.65rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0;
+  min-width: 0;
+  margin: 0;
+  padding: 1.65rem 0;
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 1px solid var(--journey-line) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  overflow: visible;
+  transform: none !important;
+}
+body[data-directory] .blog-hub .blog-hub-image {
+  display: block;
+  width: auto;
+  height: auto;
+  aspect-ratio: auto;
+  text-decoration: none;
+  background: transparent;
+}
+body[data-directory] .directory-number {
+  display: block;
+  color: var(--journey-teal);
+  font: 500 1.42rem/1 Georgia, serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .02em;
+  padding-bottom: .55rem;
+  width: fit-content;
+  border-bottom: 2px solid #bb9065;
+}
+body[data-directory] :is(.blog-hub-card .blog-hub-body, .experience-card .experience-card-copy) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  padding: 0;
+  gap: 0;
+}
+body[data-directory] :is(.blog-hub-body .eyebrow, .experience-card .experience-duration) {
+  margin: 0 0 .48rem;
+  font-size: .83rem;
+  line-height: 1.55;
+  letter-spacing: .065em;
+}
+body[data-directory] :is(.blog-hub-card, .experience-card) h3 {
+  font-size: clamp(1.3rem, 1.75vw, 1.5rem) !important;
+  line-height: 1.24 !important;
+  margin: 0 0 .6rem;
+  text-wrap: pretty;
+}
+body[data-directory] :is(.blog-hub-card, .experience-card) p:not(.experience-duration) {
+  font-size: 1rem;
+  line-height: 1.55;
+  margin: 0;
+}
+body[data-directory] :is(.blog-hub-card .blog-read, .experience-card .experience-link) {
+  align-self: flex-start;
+  margin: .8rem 0 0;
+  border: 0;
+  padding: .15rem 0;
+  color: var(--journey-teal) !important;
+  -webkit-text-fill-color: currentColor !important;
+  background: transparent !important;
+  font-size: .97rem;
+  font-weight: 650;
+  line-height: 1.5;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .22em;
+}
+body[data-directory] :is(.blog-read:hover, .experience-card:hover .experience-link) {
+  text-decoration-thickness: 2px;
+}
+body[data-directory] .experience-card .tv-card-price {
+  margin: .85rem 0 0;
+  padding: 0;
+  border: none;
+}
+body[data-directory] :is(.blog-hub-grid, .experience-grid) > [data-feature] {
+  grid-column: 1 / -1;
+  grid-template-columns: 37% minmax(0, 1fr);
+  align-items: center;
+  margin: 1rem 0 2rem;
+  padding: 0;
+  background: #eff7f4 !important;
+  border: none !important;
+  border-radius: 1rem !important;
+  min-height: 16rem;
+  overflow: hidden;
+}
+body[data-directory] :is(.blog-hub-grid, .experience-grid) > [data-feature]:nth-child(even) {
+  background: #eef4fa !important;
+}
+body[data-directory] [data-feature] .blog-hub-image {
+  position: absolute;
+  inset: 0 63% 0 0;
+  border-radius: 0;
+}
+body[data-directory] .experience-card[data-feature] > img,
+body[data-directory] .blog-hub-card[data-feature] .blog-hub-image img {
+  position: absolute;
+  inset: 0;
+  width: 37%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  object-position: 50% 54%;
+  border-radius: 0;
+}
+body[data-directory] .blog-hub-card[data-feature] .blog-hub-image img { width: 100%; }
+body[data-directory] [data-feature] .directory-number {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background: #fff;
+  padding: .5rem .67rem;
+  border: 0;
+  border-radius: .4rem;
+}
+body[data-directory] [data-feature] :is(.blog-hub-body, .experience-card-copy) {
+  grid-column: 2;
+  padding: clamp(1.5rem, 3vw, 2.75rem);
+}
+body[data-directory] [data-feature] h3 {
+  font-size: clamp(1.5rem, 2.4vw, 2rem) !important;
+}
+body[data-directory] .blog-hub-image:focus-visible { outline-offset: -4px !important; }
+body[data-directory="tours"] .journey-grid .card-body .meta {
+  display: inline-block;
+  padding-bottom: .6rem;
+  border-bottom: 2px solid #bb9065;
+  margin-bottom: .9rem;
+}
+@media (max-width: 760px) {
+  body[data-directory] :is(.blog-hub-grid, .experience-grid) {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  body[data-directory] :is(.blog-hub-grid, .experience-grid) > :is(.blog-hub-card, .experience-card) {
+    grid-template-columns: 2.25rem minmax(0, 1fr);
+  }
+  body[data-directory] :is(.blog-hub-grid, .experience-grid) > [data-feature] {
+    display: block;
+    margin: .5rem 0 1.4rem;
+  }
+  body[data-directory] .experience-card[data-feature] > img,
+  body[data-directory] [data-feature] .blog-hub-image {
+    position: relative;
+    display: block;
+    inset: auto;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+  body[data-directory] [data-feature] :is(.blog-hub-body, .experience-card-copy) {
+    padding: 1.3rem;
+  }
+}
