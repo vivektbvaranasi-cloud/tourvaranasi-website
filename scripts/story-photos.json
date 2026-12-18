@@ -2430,5 +2430,141 @@
       "width": 1440,
       "height": 1060
     }
+  ],
+  "blogs/post/ayodhya-in-january": [
+    {
+      "src": "/assets/images/daylight/ayodhya-in-january.webp",
+      "alt": "Ayodhya on 15 January 2027, sunrise at 6:52 AM and sunset at 5:29 PM IST, with 10 hours and 37 minutes of daylight.",
+      "width": 1600,
+      "height": 800
+    }
+  ],
+  "blogs/post/lucknow-in-january": [
+    {
+      "src": "/assets/images/daylight/lucknow-in-january.webp",
+      "alt": "Lucknow on 15 January 2027, sunrise at 6:57 AM and sunset at 5:34 PM IST, with 10 hours and 37 minutes of daylight.",
+      "width": 1600,
+      "height": 800
+    }
+  ],
+  "blogs/post/ayodhya-in-february": [
+    {
+      "src": "/assets/images/daylight/ayodhya-in-february.webp",
+      "alt": "Ayodhya on 15 February 2027, sunrise at 6:38 AM and sunset at 5:53 PM IST, with 11 hours and 15 minutes of daylight.",
+      "width": 1600,
+      "height": 800
+    }
+  ],
+  "blogs/post/lucknow-in-february": [
+    {
+      "src": "/assets/images/daylight/lucknow-in-february.webp",
+      "alt": "Lucknow on 15 February 2027, sunrise at 6:43 AM and sunset at 5:58 PM IST, with 11 hours and 15 minutes of daylight.",
+      "width": 1600,
+      "height": 800
+    }
+  ],
+  "blogs/post/varanasi-in-february": [
+    {
+      "src": "/assets/images/daylight/varanasi-in-february.webp",
+      "alt": "Varanasi on 15 February 2027, sunrise at 6:33 AM and sunset at 5:51 PM IST, with 11 hours and 18 minutes of daylight.",
+      "width": 1600,
+      "height": 800
+    }
+  ],
+  "blogs/post/ayodhya-in-march": [
+    {
+      "src": "/assets/images/daylight/ayodhya-in-march.webp",
+      "alt": "Ayodhya on 15 March 2027, sunrise at 6:11 AM and sunset at 6:09 PM IST, with 11 hours and 58 minutes of daylight.",
+      "width": 1600,
+      "height": 800
+    }
+  ],
+  "blogs/post/lucknow-in-march": [
+    {
+      "src": "/assets/images/daylight/lucknow-in-march.webp",
+      "alt": "Lucknow on 15 March 2027, sunrise at 6:16 AM and sunset at 6:14 PM IST, with 11 hours and 58 minutes of daylight.",
+      "width": 1600,
+      "height": 800
+    }
+  ],
+  "blogs/post/varanasi-in-march": [
+    {
+      "src": "/assets/images/daylight/varanasi-in-march.webp",
+      "alt": "Varanasi on 15 March 2027, sunrise at 6:08 AM and sunset at 6:07 PM IST, with 11 hours and 59 minutes of daylight.",
+      "width": 1600,
+      "height": 800
+    }
+  ],
+  "blogs/post/ayodhya-in-april": [
+    {
+      "src": "/assets/images/daylight/ayodhya-in-april.webp",
+      "alt": "Ayodhya on 15 April 2027, sunrise at 5:38 AM and sunset at 6:25 PM IST, with 12 hours and 47 minutes of daylight.",
+      "width": 1600,
+      "height": 800
+    }
+  ],
+  "blogs/post/lucknow-in-april": [
+    {
+      "src": "/assets/images/daylight/lucknow-in-april.webp",
+      "alt": "Lucknow on 15 April 2027, sunrise at 5:43 AM and sunset at 6:30 PM IST, with 12 hours and 47 minutes of daylight.",
+      "width": 1600,
+      "height": 800
+    }
+  ],
+  "blogs/post/varanasi-in-april": [
+    {
+      "src": "/assets/images/daylight/varanasi-in-april.webp",
+      "alt": "Varanasi on 15 April 2027, sunrise at 5:36 AM and sunset at 6:21 PM IST, with 12 hours and 45 minutes of daylight.",
+      "width": 1600,
+      "height": 800
+    }
+  ],
+  "blogs/post/ayodhya-in-may": [
+    {
+      "src": "/assets/images/daylight/ayodhya-in-may.webp",
+      "alt": "Ayodhya on 15 May 2027, sunrise at 5:14 AM and sunset at 6:41 PM IST, with 13 hours and 27 minutes of daylight.",
+      "width": 1600,
+      "height": 800
+    }
+  ],
+  "blogs/post/lucknow-in-may": [
+    {
+      "src": "/assets/images/daylight/lucknow-in-may.webp",
+      "alt": "Lucknow on 15 May 2027, sunrise at 5:19 AM and sunset at 6:46 PM IST, with 13 hours and 27 minutes of daylight.",
+      "width": 1600,
+      "height": 800
+    }
+  ],
+  "blogs/post/varanasi-in-may": [
+    {
+      "src": "/assets/images/daylight/varanasi-in-may.webp",
+      "alt": "Varanasi on 15 May 2027, sunrise at 5:14 AM and sunset at 6:35 PM IST, with 13 hours and 21 minutes of daylight.",
+      "width": 1600,
+      "height": 800
+    }
+  ],
+  "blogs/post/ayodhya-in-june": [
+    {
+      "src": "/assets/images/daylight/ayodhya-in-june.webp",
+      "alt": "Ayodhya on 15 June 2027, sunrise at 5:07 AM and sunset at 6:56 PM IST, with 13 hours and 49 minutes of daylight.",
+      "width": 1600,
+      "height": 800
+    }
+  ],
+  "blogs/post/lucknow-in-june": [
+    {
+      "src": "/assets/images/daylight/lucknow-in-june.webp",
+      "alt": "Lucknow on 15 June 2027, sunrise at 5:12 AM and sunset at 7:01 PM IST, with 13 hours and 49 minutes of daylight.",
+      "width": 1600,
+      "height": 800
+    }
+  ],
+  "blogs/post/varanasi-in-june": [
+    {
+      "src": "/assets/images/daylight/varanasi-in-june.webp",
+      "alt": "Varanasi on 15 June 2027, sunrise at 5:08 AM and sunset at 6:50 PM IST, with 13 hours and 42 minutes of daylight.",
+      "width": 1600,
+      "height": 800
+    }
   ]
 }

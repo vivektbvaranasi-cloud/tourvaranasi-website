@@ -2,3 +2,22 @@
 /* Daily photo pairs use the same equal-column layout as the Varanasi luxury article. */
 .tv-editorial.regional-luxury .day-photos img{height:300px;aspect-ratio:auto;object-fit:cover}
 @media(max-width:650px){.tv-editorial.regional-luxury .day-photos img{height:200px}}
+
+/* Daylight charts contain labels at both edges. Keep the full chart on small screens. */
+.editorial-heading > img[src^="/assets/images/daylight/"] {
+  width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: contain;
+}
+.seasonal-guide .seasonal-options {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 14px;
+  margin: 26px 0; padding: 20px; background: #f4f7f5; border-left: 3px solid #37645c;
+}
+.seasonal-guide .seasonal-options a {
+  max-width: 100%; white-space: normal; line-height: 1.4; text-align: center;
+}
+.seasonal-guide .seasonal-options small { flex-basis: 100%; font-size: 14px; line-height: 1.5; }
+.seasonal-guide .sun { font-variant-numeric: tabular-nums; }
+.seasonal-guide .sun tbody th { background: transparent; }
+@media (max-width: 580px) {
+  .seasonal-guide .seasonal-options { padding: 15px; }
+  .seasonal-guide .seasonal-options .btn { width: 100%; box-sizing: border-box; }
+}

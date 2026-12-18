@@ -168,7 +168,7 @@ function eeatBlock(topic, isArticle) {
 function injectEeat(html, rel) {
   html=html.replace(new RegExp(`\\s*${START}[\\s\\S]*?${END}\\s*`,'g'),'\n');
   // Only display a field-review claim once the team has verified these new guides.
-  if (html.includes('data-guide-series="varanasi-dec-2026"')) return html;
+  if (/data-guide-series="(?:varanasi-dec-2026|seasonal-2027)"/.test(html)) return html;
   if (!isPriorityContent(rel)) return html;
   const topic=detectTopic(rel,html);
   if (!topic) return html;

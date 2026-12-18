@@ -1,3 +1,4 @@
+import { monthlyGuides } from './monthly-guides-2027.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 
@@ -79,6 +80,23 @@ function topicFor(rel, html) {
 
 function choose(rel, html) {
   const url = pageUrl(rel);
+  // Match the guide itself before looking for keywords in the shared navigation.
+  const current = monthlyGuides.find(guide => guide.url === url);
+  if (current) {
+    const city = current.title.split(' ')[0];
+    const season = monthlyGuides.filter(guide => guide.title.startsWith(city + ' in '));
+    const position = season.indexOf(current);
+    const first = Math.min(Math.max(position - 1, 0), season.length - 3);
+    const neighbours = season.slice(first, first + 3).filter(guide => guide !== current);
+    return {
+      heading: `Plan your visit to ${city}`,
+      intro: 'Compare travel dates or see what fits into a private itinerary.',
+      items: [
+        ...neighbours.map(guide => link(guide.url, guide.title, guide.description)),
+        link(current.itinerary, `Private ${city} tour`, 'See the route, inclusions and starting price for your group.', 'tour')
+      ]
+    };
+  }
   const topic = topicFor(rel, html);
   const isBlog = rel.startsWith('blogs/post/');
   const isTour = rel.startsWith('tours/');
