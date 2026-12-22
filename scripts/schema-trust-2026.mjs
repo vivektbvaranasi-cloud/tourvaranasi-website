@@ -52,7 +52,7 @@ for (const record of pages.values()) {
   const page = record.page ?? {'@type':'WebPage',name:label(record)};
   Object.assign(page,{'@id':url+'#webpage',url,inLanguage:lang,isPartOf:ref(website['@id'])});
   const graph = [agency,website,page];
-  const parent = path.startsWith("/compare/") ? "/tours/" : [...kinds].find(([,kind]) => entity?.['@type'] === kind)?.[0];
+  const parent = path.startsWith("/international/") && path !== "/international/" ? "/international/" : path.startsWith("/compare/") ? "/tours/" : [...kinds].find(([,kind]) => entity?.['@type'] === kind)?.[0];
   if (path !== '/') {
     const trail = [{name:'Home',item:site+'/'}];
     if (parent) trail.push({name:label(pages.get(site+parent)),item:site+parent});

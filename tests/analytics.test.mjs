@@ -363,3 +363,28 @@ test('a new Google visit clears an earlier AI referral in the same tab',()=>{
   const x=setup({session,referrer:'https://www.google.com/'});
   assert.equal(x.form.querySelector('[name="ai_referral"]').value,'');
 });
+
+test('enquiry funnel counts one start and validation issue without field data', () => {
+  const x=setup();
+  const event={target:{form:x.form,name:'email',value:'private@example.com'}};
+  for (const key of ['input','change','invalid','invalid']) x.listeners[key](event);
+  x.listeners.pagehide({persisted:true});
+  x.listeners.pagehide({persisted:false});
+  assert.deepEqual(Array.from(x.events()).map(e=>e.name).filter(n=>n.startsWith('enquiry_')),['enquiry_start','enquiry_invalid','enquiry_exit']);
+  assert.ok(!JSON.stringify(x.events()).includes('private@example.com'));
+});
+test('retry after a failed delivery can convert without an exit event',async()=>{
+  let ok=false;
+  const x=setup({fetchImpl:async()=>({ok})});
+  x.listeners.input({target:{form:x.form,name:'name'}});
+  await x.submit(); ok=true; await x.submit(); x.listeners.pagehide({});
+  assert.deepEqual(Array.from(x.events()).map(e=>e.name).filter(n=>n!=='page_view'),['enquiry_start','enquiry_error','generate_lead']);
+});
+test('no form milestones for declined analytics, brochures or honeypots',()=>{
+  for(const opts of [{consent:'denied'},{formName:'itinerary-downloads'},{}]){
+    const x=setup(opts);
+    x.listeners.input({target:{form:x.form,name:Object.keys(opts).length?'email':'company-website'}});
+    x.listeners.pagehide({});
+    assert.ok(!x.events().some(e=>e.name.startsWith('enquiry_')));
+  }
+});

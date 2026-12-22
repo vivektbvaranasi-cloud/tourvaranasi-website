@@ -193,6 +193,7 @@
       message.style.gridColumn = '1 / -1'; form.appendChild(message);
     }
     message.textContent = text;
+    return message;
   }
   const pending = new WeakSet();
   const completed = new WeakSet();
@@ -208,7 +209,37 @@
     form.elements.namedItem('phone').value = phone ? value : '';
     return email || phone;
   }
+  // Record milestones only. Never pass field names, contact details or values.
+  const started = new Set();
+  const invalid = new WeakSet();
+  function milestone(form, name) {
+    try { emit(name, { form_name: form.getAttribute('name') }); } catch (_) {}
+  }
+  function start(event) {
+    const field = event.target;
+    const form = field.form;
+    if (!form || !FORM_NAMES.has(form.getAttribute('name')) || field.type === 'hidden' ||
+        field.name === 'company-website' || completed.has(form) || started.has(form)) return;
+    started.add(form);
+    milestone(form, 'enquiry_start');
+  }
+  document.addEventListener('change', start);
+  document.addEventListener('invalid', function (event) {
+    const form = event.target.form;
+    if (started.has(form) && !invalid.has(form)) {
+      invalid.add(form);
+      milestone(form, 'enquiry_invalid');
+    }
+  }, true);
+  window.addEventListener('pagehide', function (event) {
+    if (event.persisted) return;
+    started.forEach(function (form) {
+      if (!pending.has(form) && !completed.has(form)) milestone(form, 'enquiry_exit');
+    });
+    started.clear();
+  });
   document.addEventListener('input', function (event) {
+    start(event);
     if (event.target.name === 'contact' && event.target.form?.dataset.pageEnquiry === 'true') prepareQuickContact(event.target.form);
   });
   async function submit(event) {
@@ -238,7 +269,14 @@
       // No conversion on thank-you page load: direct visits and refreshes cannot count again.
       window.location.assign('/thank-you/');
     } catch (_) {
-      if (!accepted) status(form, 'We could not confirm delivery. Please try again, or contact tours@tourvaranasi.com.');
+      if (!accepted) {
+        milestone(form, 'enquiry_error');
+        const message = status(form, 'We could not confirm delivery. Please retry or copy your request into an email to ');
+        const link = document.createElement('a');
+        link.href = 'mailto:tours@tourvaranasi.com?subject=Varanasi%20trip%20enquiry';
+        link.textContent = 'tours@tourvaranasi.com';
+        message.appendChild(link);
+      }
     } finally {
       pending.delete(form);
       if (!accepted) buttons.forEach(b => { b.disabled = false; });

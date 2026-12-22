@@ -20,8 +20,14 @@ export function refreshVerifiedReviews(html,file) {
  if(file==='plan-my-journey/index.html') return html.replace(/<blockquote>[\s\S]*?<\/blockquote>\s*<p>[\s\S]*?<\/p>(?:<a class="verified-review-link"[\s\S]*?<\/a>)?/,quote(7,'p'));
  if(file==='reviews/index.html') {
   const featured = [6, 7, 0, 2, 4, 5];
+  const topics = ['Evening on the river','Understanding the city','Communication before and during a visit','Ayodhya and Varanasi','Adjusting to crowds and weather','Continuity with a guide and driver'];
+  if (!html.includes('Browse all feedback')) html = html.replace('Private travel is remembered through the people who deliver it.', 'What guests say about their trips')
+    .replace('A selection of feedback already published by Tour Varanasi guests.', 'Selected excerpts from Tripadvisor. Each links to the guest’s original review.')
+    .replace('Existing Tour Varanasi feedback','Tour Varanasi')
+    .replace('<div class="reviews">','<p><a href="https://www.tripadvisor.in/Attraction_Review-g297685-d10366118-Reviews-Tour_Varanasi-Varanasi_Varanasi_District_Uttar_Pradesh.html" rel="noopener noreferrer" target="_blank">Browse all feedback or share your own experience on Tripadvisor ↗</a></p><div class="reviews">');
+  html = html.replace(/<strong class="guest-topic">[^<]+<\/strong>/g,'');
   let index = 0;
-  return html.replace(/<blockquote>[\s\S]*?<\/blockquote>\s*<cite>[\s\S]*?<\/cite>(?:<a class="verified-review-link"[\s\S]*?<\/a>)?/g, () => quote(featured[index++ % featured.length]));
+  return html.replace(/<blockquote>[\s\S]*?<\/blockquote>\s*<cite>[\s\S]*?<\/cite>(?:<a class="verified-review-link"[\s\S]*?<\/a>)?/g, () => '<strong class="guest-topic">'+topics[index]+'</strong>'+quote(featured[index++ % featured.length]));
  }
  if(['about-us/index.html','about-tour-varanasi/index.html'].includes(file)) {
   let i=0; return html.replace(/<blockquote>[\s\S]*?<\/blockquote>\s*<cite>[\s\S]*?<\/cite>(?:<a class="verified-review-link"[\s\S]*?<\/a>)?/g,()=>quote((i++)%reviews.length));

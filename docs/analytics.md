@@ -58,3 +58,14 @@ In the team’s private enquiry or booking register, count one case per travelli
 Run `node --test tests/analytics.test.mjs`. These tests mock form delivery and never create a live enquiry. The production build runs `scripts/enquiry-tracking.mjs` after page generation and before cache busting. It registers a union of each named form's fields so Netlify recognizes attribution and dynamically enhanced About form fields.
 
 After setting the real ID, check GA4 DebugView/Realtime with analytics allowed: one accepted form should produce one `generate_lead`; a rejected request and a direct/reloaded thank-you page should produce none. An accepted PDF request should produce one `brochure_request` with the city and number of days. Opening the PDF again must not emit another request event. A WhatsApp click should produce only `whatsapp_click`. A real end-to-end form test creates an operational enquiry and should be clearly labelled and coordinated by the owner.
+
+### Enquiry progress
+
+Use consented sessions with enquiry_start as the funnel base. Compare with generate_lead for the same form_name in the same session. Exclude brochure_request and report email_click separately because opening a mail app gives no delivery confirmation. Do not use all historical submissions as the numerator for this new cohort.
+
+- enquiry_start fires on the first edit to an eligible form.
+- enquiry_invalid fires once per started form on browser validation failure.
+- enquiry_error counts failed submission attempts. A visitor can retry successfully.
+- enquiry_exit is a pagehide signal for open forms. It excludes accepted and pending requests and back/forward cache transitions. Mobile closures can be missed and people may return or switch to email. Treat it as a diagnostic, never an exact abandonment count.
+
+These events include the form name and existing page attribution, with no field content.

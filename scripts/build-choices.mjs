@@ -1,3 +1,4 @@
+import { international } from './international.mjs';
 import { mkdirSync, writeFileSync, readFileSync } from 'node:fs';
 import { choices, comparePath } from './route-choices.mjs';
 import { plans } from './place-plans.mjs';
@@ -62,5 +63,6 @@ export function buildChoices(shell, places) {
     const photo = place.hero || place.card;
     save(comparePath(key),group.title,group.lead,photo,comparison(key,group,photo),'CollectionPage');
   }
+  international(save);
   writeFileSync('sitemap.xml',xml);
 }

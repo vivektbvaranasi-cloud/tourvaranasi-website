@@ -79,6 +79,7 @@ function topicFor(rel, html) {
 }
 
 function choose(rel, html) {
+  if (rel.startsWith("international/")) return {items:[]};
   const url = pageUrl(rel);
   // Match the guide itself before looking for keywords in the shared navigation.
   const current = monthlyGuides.find(guide => guide.url === url);

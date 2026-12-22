@@ -33,3 +33,10 @@ body a.rc-email{display:inline-block;border-radius:5px;background:#124e4d!import
 }
 .rc-index,.rc-plan,.rc-options{scroll-margin-top:125px}
 .rc-wrap summary:focus-visible,.rc-wrap a:focus-visible,.rc-index a:focus-visible,.rc-plan a:focus-visible,.rc-path a:focus-visible{outline:3px solid #90591b;outline-offset:4px}
+.international-copy{max-width:720px;margin:48px auto}
+.international-copy h2{margin-top:34px}
+.guest-note blockquote{font:italic 20px/1.5 Georgia,serif;margin:12px 0}
+.guest-note cite{display:block;margin:0 0 10px}
+#arrival{scroll-margin-top:125px;line-height:1.55}
+#arrival li+li{margin-top:10px}
+@media print{body:has(#arrival) :is(header,footer,.breadcrumbs,.rc-index,.rc-links,.rc-email){display:none!important}#arrival{display:block}}

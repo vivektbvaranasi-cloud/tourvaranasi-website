@@ -1,4 +1,5 @@
 // Run after page generation and before cache busting. No network calls or runtime content injection.
+import { mobileHero, mobileHome } from './mobile-hero.mjs';
 import fs from 'node:fs';
 import { decisions, seasonalPrompts } from './visitor-decisions.mjs';
 
@@ -65,6 +66,8 @@ for (const route of routes) {
     if (!html.includes('/assets/css/visitor-notes.css')) html=html.replace('</head>','<link rel="stylesheet" href="/assets/css/visitor-notes.css"/></head>');
     counts[month?'months':'answers']++;
   }
+  if (route === "/") html = mobileHome(html);
+  html = mobileHero(html).replaceAll('name="contact" required', 'name="contact" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required');
   if (html!==before) fs.writeFileSync(file,html);
   counts.pages++;
 }

@@ -35,6 +35,7 @@ const footer=`<!-- TV_UNIFIED_FOOTER_START -->
         <a href="/service-standards/">Service Standards</a>
         <a href="/reviews/">Guest Reviews</a>
         <a href="/blogs/">Travel Guide</a>
+        <a href="/international/">International visitors</a>
       </div>
       <div class="tvf-col">
         <h4>Tour Varanasi</h4>

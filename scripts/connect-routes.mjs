@@ -72,6 +72,9 @@ for (const [slug,{path}] of guides) {
   let html = original(read(path));
   const another = related.find(s=>s!==slug && !html.includes('href="'+guides.get(s).path+'"')) || related.find(s=>s!==slug);
   const links = [region(id),compare(key)];
+  if (['Varanasi-for-Foreigners','first-time-in-varanasi'].includes(slug)) links.push(link('/international/','Visiting from abroad'));
+  if (slug==='varanasi-tour-for-senior-citizens') links.push(link('/international/senior-travellers/','Hotel access for parents'));
+  if (slug==='buddhist-circuit-from-varanasi') links.push(link('/international/buddhist-pilgrims/','Group pilgrimage planning'));
   if (auto.test(html)) {
     // Replace broad, mismatched defaults while keeping custom panels and tour-builder shortcuts.
     const builder = html.match(marker)?.[0].match(/<a data-tour-builder [^>]*>.*?<\/a>/)?.[0] || '';
