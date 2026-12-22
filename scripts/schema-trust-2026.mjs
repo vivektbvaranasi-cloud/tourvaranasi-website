@@ -52,7 +52,7 @@ for (const record of pages.values()) {
   const page = record.page ?? {'@type':'WebPage',name:label(record)};
   Object.assign(page,{'@id':url+'#webpage',url,inLanguage:lang,isPartOf:ref(website['@id'])});
   const graph = [agency,website,page];
-  const parent = [...kinds].find(([,kind]) => entity?.['@type'] === kind)?.[0];
+  const parent = path.startsWith("/compare/") ? "/tours/" : [...kinds].find(([,kind]) => entity?.['@type'] === kind)?.[0];
   if (path !== '/') {
     const trail = [{name:'Home',item:site+'/'}];
     if (parent) trail.push({name:label(pages.get(site+parent)),item:site+parent});
@@ -84,7 +84,11 @@ for (const record of pages.values()) {
     }
     graph.push(entity);
   }
-  if (kinds.has(path)) {
+  if (path.startsWith('/compare/')) {
+    const items = directory({...record, body:record.body.match(/<section class="rc-options">[\s\S]*?<\/section>/)[0]},'TouristTrip');
+    page.mainEntity = ref(items['@id']);
+    graph.push(items);
+  } else if (kinds.has(path)) {
     const items = directory(record,kinds.get(path));
     page.mainEntity = ref(items['@id']);
     graph.push(items);

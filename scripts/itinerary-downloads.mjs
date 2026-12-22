@@ -81,3 +81,4 @@ await import('./tour-planner.mjs');
 await import('./home-photos.mjs');
 await import('./photo-directories.mjs');
 await import('./story-photos.mjs');
+await import('./connect-routes.mjs');

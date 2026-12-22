@@ -87,3 +87,34 @@ for (const {url,path,html,body,nodes,page,entity,type} of pages.values()) {
 }
 assert.equal(offers+custom,rates.size,'Missing priced page');
 console.log('Schema audit passed:',{pages:pages.size,offers,custom,routes,articlesWithoutSourceDates:undated});
+
+// Check the rendered choices and cross-links after all content passes.
+let guides = 0, destinations = 0, comparisons = 0, itineraries = 0;
+for (const {path,body,entity,type} of pages.values()) {
+  if (entity?.['@type'] === 'BlogPosting') {
+    const links = body.match(/<nav class="rc-path"[\s\S]*?<\/nav>/)?.[0] || '';
+    assert(links.includes('href="/compare/') && links.includes('href="/destinations/'),path+' missing planning links');
+    guides++;
+  }
+  if (entity?.['@type'] === 'TouristDestination') {
+    const panel = body.match(/<section class="rc-plan"[\s\S]*?<\/section>/)?.[0] || '';
+    assert(panel.includes('href="/compare/') && /href="\/(blogs\/post|travel-guide)\//.test(panel),path+' missing guide links');
+    destinations++;
+  }
+  if (!path.startsWith('/compare/')) continue;
+  comparisons++;
+  assert(pages.get(site+'/tours/').body.includes('href="'+path+'"'),path+' missing from directory');
+  const rows = [...body.matchAll(/<article class="rc-row">([\s\S]*?)<\/article>/g)];
+  const items = type('ItemList').itemListElement;
+  assert(rows.length >= 2 && rows.length===items.length,path+' incomplete comparison');
+  for (const [i,[,row]] of rows.entries()) {
+    const url = items[i].item;
+    const target = pages.get(url);
+    const price = rates.get(target.path).price;
+    assert(row.includes('href="'+target.path+'"') && target.body.includes('href="'+path+'"'),path+' missing itinerary or backlink');
+    if (price===null) assert(!row.includes('₹') && row.includes('Tailored quote'),url);
+    else for (const n of [1,2]) assert(row.includes('From ₹'+(n*price).toLocaleString('en-IN')+(n===1?' per person':' for two')),url);
+    itineraries++;
+  }
+}
+console.log('Route audit passed:',{guides,destinations,comparisons,itineraries});
