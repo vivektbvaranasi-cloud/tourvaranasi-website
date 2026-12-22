@@ -34,14 +34,31 @@
     if (context.utm_source === 'itinerary_pdf' && context.utm_campaign === 'city_brochures') return 'Tour Varanasi itinerary PDF';
     return '';
   }
-  function getContext() {
+  const assistantHosts = new Map([
+    ['chatgpt.com','chatgpt'], ['www.chatgpt.com','chatgpt'], ['chat.openai.com','chatgpt'],
+    ['gemini.google.com','gemini'], ['perplexity.ai','perplexity'], ['www.perplexity.ai','perplexity'],
+    ['claude.ai','claude'], ['copilot.microsoft.com','copilot']
+  ]);
+  const assistantLabels = new Map([
+    ['chatgpt','ChatGPT'], ['gemini','Gemini'], ['perplexity','Perplexity'],
+    ['claude','Claude'], ['copilot','Microsoft Copilot']
+  ]);
+  const assistantSources = new Map(assistantHosts);
+  for (const key of assistantLabels.keys()) assistantSources.set(key,key);
+  const emails = new WeakMap();
+  function getContext(restored) {
     const now = Date.now();
     let saved;
     try { saved = JSON.parse(read('sessionStorage', SESSION_KEY) || 'null'); } catch (_) {}
     const params = new URLSearchParams(window.location.search);
     const source = campaign(params.get('utm_source')), medium = campaign(params.get('utm_medium')), name = campaign(params.get('utm_campaign'));
     const newCampaign = source && saved && (source !== saved.utm_source || medium !== saved.utm_medium || name !== saved.utm_campaign);
-    if (!saved || !Number.isFinite(saved.updated) || now - saved.updated > 30 * 60 * 1000 || newCampaign) {
+    const host = domain(document.referrer);
+    // A fresh external visit can replace a previous AI referral in the same tab.
+    const external = host && host !== new URL(window.location.origin).hostname && host !== 'tourvaranasi.com';
+    const changedReferrer = !restored && saved && external && host !== saved.referring_domain &&
+      (!saved.referring_domain || saved.referring_domain === domain('https://' + saved.referring_domain));
+    if (changedReferrer || !saved || !Number.isFinite(saved.updated) || now - saved.updated > 30 * 60 * 1000 || newCampaign) {
       // A fresh tab or blocked storage can still have an immediate same-site referrer.
       const from = !saved && !source ? guide(document.referrer) : '';
       saved = { landing_page: currentPage, referring_domain: domain(document.referrer),
@@ -58,6 +75,7 @@
   function attribution() {
     const host = context.referring_domain;
     return {
+      ai_referral: assistantReferral(),
       source_page: currentPage,
       landing_page: path(context.landing_page),
       enquiry_origin_page: currentPage === '/plan-my-journey/' ? path(context.previous_page) || path(context.landing_page) : currentPage,
@@ -83,24 +101,39 @@
     document.head.appendChild(script);
     emit('page_view');
   }
+  // Exact matches only. Ordinary Google traffic does not identify Gemini.
   function assistantReferral() {
-    // Only report a known source. Ordinary Google visits cannot be attributed to Gemini.
-    const names = new Map([
-      ['chatgpt.com','chatgpt'], ['chat.openai.com','chatgpt'], ['chatgpt','chatgpt'],
-      ['gemini.google.com','gemini'], ['gemini','gemini'], ['perplexity.ai','perplexity'],
-      ['www.perplexity.ai','perplexity'], ['claude.ai','claude'], ['copilot.microsoft.com','copilot']
-    ]);
-    return names.get(campaign(context.utm_source).toLowerCase()) ||
-      names.get(context.referring_domain) || '';
+    return assistantSources.get(campaign(context.utm_source).toLowerCase()) ||
+      assistantHosts.get(context.referring_domain) || '';
+  }
+  function labelEmail(link, url) {
+    const last = emails.get(link);
+    const original = last && last.href === link.href ? last.original : url.href;
+    const label = assistantLabels.get(assistantReferral());
+    if (!label) {
+      if (last && last.href === link.href) link.href = original;
+      emails.delete(link);
+      return;
+    }
+    // Preserve the planner's wording, encoded spaces, subject and any other headers.
+    const mail = new URL(original);
+    const note = encodeURIComponent('Found via: ' + label);
+    if (/[?&]body=/i.test(mail.search)) {
+      mail.search = mail.search.replace(/([?&]body=)([^&]*)/i, (_,key,body) =>
+        key + body + (body ? '%0D%0A%0D%0A' : '') + note);
+    } else {
+      mail.search += (mail.search ? '&' : '?') + 'body=' + note;
+    }
+    link.href = mail.href;
+    emails.set(link, { original, href: link.href });
   }
   function emit(name, details) {
     // Never pass form answers, contact information or full query strings to GA.
     if (!enabled || consent !== 'granted') return;
-    const assistant = assistantReferral();
     window.gtag('event', name, Object.assign({
       send_to: measurementId, transport_type: 'beacon', page_path: currentPage,
       page_location: window.location.origin + currentPage
-    }, attribution(), assistant ? { ai_referral: assistant } : {}, details || {}));
+    }, attribution(), details || {}));
   }
   function consentControls() {
     if (!measurementId) return;
@@ -211,8 +244,8 @@
       if (!accepted) buttons.forEach(b => { b.disabled = false; });
     }
   }
-  function refreshSources() {
-    context = getContext();
+  function refreshSources(restored = false) {
+    context = getContext(restored);
     document.querySelectorAll('form').forEach(function (form) {
       const name = form.getAttribute('name');
       if (FORM_NAMES.has(name) || name === 'itinerary-downloads') fillSource(form);
@@ -223,7 +256,7 @@
     // A back/forward cache restore bypasses DOMContentLoaded.
     window.addEventListener('pageshow', event => {
       if (!event.persisted) return;
-      refreshSources();
+      refreshSources(true);
       // A choice made on another page also applies to a cached document.
       const choice = read('localStorage', CONSENT_KEY) || '';
       if (choice === consent) return;
@@ -249,6 +282,7 @@
       let url;
       try { url = new URL(link.href, window.location.origin); } catch (_) { return; }
       if (url.protocol === 'mailto:' && url.pathname.toLowerCase() === 'tours@tourvaranasi.com') {
+        labelEmail(link, url);
         emit('email_click', { link_location: locationOf(link), contact_method: 'email' });
         return;
       }

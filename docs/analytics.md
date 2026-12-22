@@ -4,6 +4,12 @@ Production web stream: **Tour Varanasi Website**, Measurement ID `G-NFN4DYHCEL`,
 
 The shared script captures source information in Netlify enquiry and brochure request records even when optional analytics is declined or no GA4 property is configured. WhatsApp links add the current page to their editable suggested message. When someone moves from a guide to a different page, the draft also identifies the guide by its public path. Recognised ChatGPT agent links (`utm_source=chatgpt`, `utm_medium=referral`, `utm_campaign=business_agent`) add “Found via: Tour Varanasi on ChatGPT”. Brochure links (`utm_source=itinerary_pdf` and `utm_campaign=city_brochures`) add “Found via: Tour Varanasi itinerary PDF”. Other campaign values stay out of the message. Neither action proves that a WhatsApp message was sent or a booking was made. The analytics choice is available from the footer without an automatic visitor prompt. New visitors are not tracked in GA4 unless they choose Allow analytics there.
 
+## Finding AI enquiries
+
+Search received emails for “Found via: ChatGPT”, “Found via: Gemini”, “Found via: Perplexity”, “Found via: Claude” or “Found via: Microsoft Copilot”. The visitor can edit the source line before sending. For Netlify submissions, filter the ai_referral column by chatgpt, gemini, perplexity, claude or copilot. Keep brochure requests separate from trip enquiries. Deduplicate actual guest requests when combining email and form records.
+
+The source comes from a recognised referring hostname or campaign tag. A blank field means the source was not identified. Ordinary Google and Bing visits remain unclassified. An email click opens a draft and cannot confirm delivery. Signed-in assistant apps may omit the referral entirely.
+
 ## Activate GA4
 
 Set the site's Netlify build environment variable `GA4_MEASUREMENT_ID` to the owner's `G-...` web-stream ID, then rebuild. Do not add a second GTM or gtag loader. An empty ID leaves Google Analytics disabled. The script loads Google Analytics only after the visitor allows optional analytics.
@@ -14,12 +20,13 @@ In the GA4 web stream, disable enhanced measurement **Form interactions**, to av
 | --- | --- | --- |
 | `generate_lead` | Netlify accepted a trip enquiry form POST with a successful HTTP response | Yes, as an enquiry; not a qualified lead or booking |
 | `brochure_request` | Netlify accepted an itinerary PDF request. The event carries the published tour city and duration | No |
+| `email_click` | A visitor clicked an enquiry email link | No |
 | `whatsapp_click` | A visitor clicked the business WhatsApp link | No |
 | `page_view` | Consented page visit | No |
 
 No `purchase` or booking event is emitted. Count confirmed bookings from the booking system or a separately verified offline process. Spam filtering, ad blockers, declined consent and network interruptions mean GA4 and Netlify totals can differ. Use the form service as the operational source of received enquiries. Netlify groups PDF requests under `itinerary-downloads`. A visitor can use the PDF form with analytics declined or JavaScript disabled. Without JavaScript, the form captures its source page and selected itinerary.
 
-Register event-scoped custom dimensions for `source_page`, `landing_page`, `enquiry_origin_page`, `form_name` and `link_location` for useful reporting. For brochure reporting, add `tour_city` and `duration_days` as event-scoped dimensions. Events also carry `referring_domain`, `utm_source`, `utm_medium` and `utm_campaign`. Source page is the submitted form's page; enquiry origin is the preceding page for Plan My Journey when available. Landing page is the first page in the browser-tab session, reset after 30 minutes without a page load or when a new explicitly tagged campaign begins. This is attribution context, not proof of a single page causing a conversion.
+Register event-scoped custom dimensions for `ai_referral`, `source_page`, `landing_page`, `enquiry_origin_page`, `form_name` and `link_location` for useful reporting. For brochure reporting, add `tour_city` and `duration_days` as event-scoped dimensions. Events also carry `referring_domain`, `utm_source`, `utm_medium` and `utm_campaign`. Source page is the submitted form's page; enquiry origin is the preceding page for Plan My Journey when available. Landing page is the first page in the browser-tab session, reset after 30 minutes without a page load when a different external referrer is detected or when a new explicitly tagged campaign begins. This is attribution context, not proof of a single page causing a conversion.
 
 Form answers, contact details and full URL queries are never deliberately included in event payloads. Keep campaign labels free of personal information. Source fields contain page paths, a referring domain and campaign labels, not arbitrary query strings. Analytics preferences can be changed in the footer when GA4 is configured.
 

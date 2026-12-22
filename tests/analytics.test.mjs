@@ -313,3 +313,53 @@ test('restoring a cached page honours an intervening analytics decline without b
   assert.equal(new URLSearchParams(x.calls[0][1].body).get('referring_guide'),guideA);
   assert.deepEqual(Array.from(x.events(),event=>event.name),['page_view']);
 });
+
+test('recognised AI referrals follow visitors into forms without analytics consent',async()=>{
+  for(const [host,label] of [['chatgpt.com','chatgpt'],['gemini.google.com','gemini'],
+    ['www.perplexity.ai','perplexity'],['claude.ai','claude'],['copilot.microsoft.com','copilot']]) {
+    const session=storage();
+    setup({session,pathname:guideA,referrer:'https://'+host+'/?private=secret',consent:'denied'});
+    const x=setup({session,referrer:'https://www.tourvaranasi.com'+guideA,consent:'denied'});
+    await x.submit();
+    const fields=new URLSearchParams(x.calls[0][1].body);
+    assert.equal(fields.get('ai_referral'),label);
+    assert.equal(fields.get('referring_guide'),guideA);
+    assert.equal(fields.toString().includes('secret'),false);
+    assert.equal(x.events().length,0);
+  }
+});
+test('email draft preserves the planner and adds one editable source without counting a lead',()=>{
+  const x=setup({search:'?utm_source=Perplexity&unknown=secret'});
+  const link={href:'mailto:tours@tourvaranasi.com?subject=Trip%20%26%20boat&body=A%20%2B%20B',closest:s=>s==='a'?link:null};
+  x.listeners.click({target:link}); x.listeners.click({target:link});
+  assert.equal(new URL(link.href).searchParams.get('body'),'A + B\r\n\r\nFound via: Perplexity');
+  assert.ok(link.href.includes('subject=Trip%20%26%20boat'));
+  assert.ok(!link.href.includes('secret'));
+  assert.equal(x.events().find(e=>e.name==='email_click').data.ai_referral,'perplexity');
+  assert.ok(!x.events().some(e=>e.name==='generate_lead'));
+  link.href='mailto:tours@tourvaranasi.com?body=New%20plan';
+  x.listeners.click({target:link});
+  assert.equal(new URL(link.href).searchParams.get('body'),'New plan\r\n\r\nFound via: Perplexity');
+});
+test('ordinary search and lookalike domains stay unlabelled',()=>{
+  for (const host of ['www.google.com','chatgpt.com.example.org','perplexity.ai.example.com','www.bing.com']) {
+    const x=setup({referrer:'https://'+host+'/'});
+    const link={href:'mailto:tours@tourvaranasi.com',closest:s=>s==='a'?link:null};
+    x.listeners.click({target:link});
+    assert.equal(link.href,'mailto:tours@tourvaranasi.com');
+    assert.equal(x.form.querySelector('[name="ai_referral"]').value,'');
+  }
+});
+test('a fresh referral changes the source on an accepted form',async()=>{
+  const session=storage();
+  setup({session,referrer:'https://chatgpt.com/'});
+  const x=setup({session,referrer:'https://gemini.google.com/'});
+  await x.submit();
+  assert.equal(x.events().find(e=>e.name==='generate_lead').data.ai_referral,'gemini');
+});
+test('a new Google visit clears an earlier AI referral in the same tab',()=>{
+  const session=storage();
+  setup({session,referrer:'https://gemini.google.com/'});
+  const x=setup({session,referrer:'https://www.google.com/'});
+  assert.equal(x.form.querySelector('[name="ai_referral"]').value,'');
+});
