@@ -38,7 +38,7 @@
           <ol id="bp-days"></ol>
           <p id="bp-conditions"></p>
           <p class="bp-fine">We confirm timings, access and the final price for your dates. Boating depends on river conditions.</p>
-          <a id="bp-enquire" target="_blank" rel="noopener noreferrer">Check availability on WhatsApp ↗</a>
+          <a id="bp-enquire">Check availability by email</a>
           <div class="bp-download">
             <label>Name on PDF <small>Optional</small>
               <input type="text" id="bp-name" maxlength="56" autocomplete="off" placeholder="Guest name" aria-describedby="bp-local">

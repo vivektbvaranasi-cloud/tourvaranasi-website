@@ -106,7 +106,7 @@
       'Please confirm the route, availability and final price.'
     ].filter(Boolean).join('\n');
     send.removeAttribute('aria-disabled');
-    send.href = 'https://wa.me/917457905011?text=' + encodeURIComponent(draft);
+    send.href = 'mailto:tours@tourvaranasi.com?subject=' + encodeURIComponent('Tour enquiry | ' + length + '-day Varanasi plan') + '&body=' + encodeURIComponent(draft.replaceAll('\n', '\r\n'));
     return {
       title:['One day in Varanasi', 'Two days in Varanasi', 'Three days in Varanasi'][length - 1],
       subtitle:when + '  ·  ' + adults + '  ·  Private tour', days, price:estimate,
@@ -126,7 +126,7 @@
       // This field is never part of a form submission, URL, message or analytics event.
       await window.TVItineraryPDF.download({...plan, name:field('name').value.trim()});
     } catch {
-      field('status').textContent = 'We could not create your PDF. Try again or request your itinerary on WhatsApp.';
+      field('status').textContent = 'We could not create your PDF. Try again or request your itinerary by email.';
     } finally {
       busy = false;
       pdf.disabled = !send.hasAttribute('href');

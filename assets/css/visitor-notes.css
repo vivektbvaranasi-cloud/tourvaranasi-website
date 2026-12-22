@@ -1,0 +1,29 @@
+.tv-visit-note {
+  box-sizing: border-box;
+  width: min(90%, 850px);
+  margin: clamp(28px, 5vw, 64px) auto;
+  padding: clamp(20px, 4vw, 38px);
+  border-top: 3px solid #96623e;
+  background: #f7f3eb;
+  color: #342e29;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.tv-visit-note h2 {
+  margin: 0 0 .6em;
+  color: #263f36;
+  font: 500 clamp(24px, 3vw, 34px)/1.19 Georgia, serif;
+  letter-spacing: -.015em;
+}
+.tv-visit-note p { margin: 0; font: 400 16px/1.68 Inter, Arial, sans-serif; color: #342e29; }
+.tv-visit-note a { color: #185141; text-decoration: underline; text-underline-offset: .2em; }
+.tv-visit-note a:focus-visible { outline: 3px solid #965120; outline-offset: 3px; }
+.tv-visit-note .tv-note-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin: 18px 0 0; font-size: 15px; }
+body .tv-visit-note .tv-note-contact > a { padding: 10px 16px; background: #174e41; color: white !important; -webkit-text-fill-color: white; text-decoration: none; font-weight: 600; }
+.tv-visit-note .tv-note-contact > a:hover { background: #10392f; }
+.tv-visit-note .tv-note-contact span a { display: inline-block; padding-block: 10px; }
+@media(max-width:480px) {
+  .tv-visit-note { width: calc(100% - 28px); }
+  .prose .tv-visit-note { width: 100%; }
+  .tv-visit-note .tv-note-contact > a { padding-inline: 10px; font-size: 14px; }
+}

@@ -22,7 +22,7 @@
     const style = document.createElement('style');
     style.id = 'tv-conversion-styles';
     style.textContent = `
-      .tv-whatsapp-float{
+      .tv-email-float{
         position:fixed;
         right:20px;
         bottom:20px;
@@ -41,14 +41,14 @@
         box-shadow:0 10px 28px rgba(0,0,0,.18);
         transition:transform .2s ease,box-shadow .2s ease,background .2s ease;
       }
-      .tv-whatsapp-float:hover{
+      .tv-email-float:hover{
         transform:translateY(-2px);
         box-shadow:0 14px 34px rgba(0,0,0,.22);
         background:#194d3d;
       }
-      .tv-whatsapp-float svg{width:18px;height:18px;display:block;fill:currentColor}
+      .tv-email-float svg{width:18px;height:18px;display:block;fill:currentColor}
       @media(max-width:680px){
-        .tv-whatsapp-float{
+        .tv-email-float{
           right:14px;
           bottom:14px;
           min-height:46px;
@@ -142,18 +142,24 @@
     document.head.appendChild(style);
   }
 
-  function ensureFloatingWhatsApp() {
-    if (document.querySelector('.tv-whatsapp-float')) return;
+  function enquiryAddress() {
+    // Use published page text only. Never copy form answers, URL parameters or the referrer.
+    const title = isHomepage() ? 'Private trip' : (document.querySelector('h1')?.textContent || 'Private trip').replace(/\s+/g,' ').trim().slice(0,110);
+    const subject = 'Tour enquiry | ' + title;
+    const body = isLocalizedLanding() ? '' : '&body=' + encodeURIComponent('Hello Tour Varanasi team,\r\n\r\nPlease share availability and a quotation by email.\r\nTravel dates: \r\nNumber of guests: \r\nArrival and departure: \r\nHotel or area, if known: \r\nRequests: ');
+    return EMAIL + '?subject=' + encodeURIComponent(subject) + body;
+  }
+
+  function ensureFloatingEmail() {
+    if (document.querySelector('.tv-email-float')) return;
+    const labels = { de:'E-Mail senden', fr:'Par e-mail', es:'Enviar correo', it:'Invia email', ja:'メールで相談', zh:'邮件咨询' };
+    const lang = document.documentElement.lang.split('-')[0];
     const link = document.createElement('a');
-    link.className = 'tv-whatsapp-float';
-    link.href = WA;
-    link.target = '_blank';
-    link.rel = 'noopener';
-    link.setAttribute('aria-label', 'Chat with Tour Varanasi on WhatsApp');
-    link.innerHTML = `
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M19.11 17.38c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.16.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.13-1.05-.39-2-1.24-.74-.66-1.24-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.42.08-.17.04-.31-.02-.44-.06-.13-.56-1.35-.77-1.85-.2-.49-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07s.89 2.4 1.01 2.57c.12.17 1.75 2.67 4.24 3.74.59.25 1.06.41 1.42.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.15-1.18-.06-.1-.23-.17-.48-.3zM16.03 3.2c-7.05 0-12.78 5.71-12.78 12.75 0 2.25.59 4.45 1.71 6.38L3.14 28.8l6.63-1.74a12.8 12.8 0 0 0 6.25 1.59h.01c7.04 0 12.77-5.72 12.77-12.76C28.8 8.86 23.08 3.2 16.03 3.2zm0 23.29h-.01a10.6 10.6 0 0 1-5.4-1.48l-.39-.23-3.94 1.03 1.05-3.84-.25-.4a10.55 10.55 0 0 1-1.62-5.62c0-5.83 4.75-10.58 10.59-10.58 5.83 0 10.57 4.75 10.57 10.58 0 5.84-4.74 10.58-10.6 10.58z"/></svg>
-      <span>Chat on WhatsApp</span>
-    `;
+    link.className = 'tv-email-float';
+    link.href = enquiryAddress();
+    link.title = 'tours@tourvaranasi.com';
+    link.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20v16H2zm2 2 8 6 8-6zm16 12V8.5l-8 6-8-6V18z"/></svg><span></span>';
+    link.querySelector('span').textContent = labels[lang] || 'Email our team';
     document.body.appendChild(link);
   }
 
@@ -250,6 +256,7 @@
       link.href = PMJ;
     });
 
+    root.querySelectorAll('a[href="mailto:tours@tourvaranasi.com"]').forEach(link => { link.href = enquiryAddress(); });
     root.querySelectorAll('a').forEach(function (link) {
       const href = link.getAttribute('href') || '';
       if ((link.textContent || '').trim().toLowerCase() === 'tours@tourvaranasi.com' && !href.startsWith('mailto:')) {
@@ -351,7 +358,7 @@
       const text = (p.textContent || '').replace(/\s+/g, ' ').trim();
       if (text.includes('+91-7457905011') && text.includes('tours@tourvaranasi.com')) {
         p.classList.add('about-direct-contact');
-        p.innerHTML = `<a href="${WA}" target="_blank" rel="noopener"><strong>+91-7457905011</strong></a><br/><a href="${EMAIL}">tours@tourvaranasi.com</a>`;
+        p.innerHTML = `<a href="${EMAIL}">tours@tourvaranasi.com</a><br/><a href="${WA}" target="_blank" rel="noopener"><strong>+91-7457905011</strong></a>`;
       }
     });
   }
@@ -400,12 +407,12 @@
         </span>
 
         <div class="tv-top-contact-links">
-          <a href="${WA}" target="_blank" rel="noopener" aria-label="WhatsApp Tour Varanasi at +91 74579 05011">
-            +91 74579 05011
-          </a>
-
           <a href="${EMAIL}">
             tours@tourvaranasi.com
+          </a>
+
+          <a href="${WA}" target="_blank" rel="noopener" aria-label="WhatsApp Tour Varanasi at +91 74579 05011">
+            +91 74579 05011
           </a>
         </div>
       </div>
@@ -532,8 +539,8 @@
           <a href="/sitemap.xml">Sitemap</a>
 
           <div class="tv-footer-contact-links">
-            <a href="${WA}" target="_blank" rel="noopener">+91 74579 05011 · WhatsApp</a>
             <a href="${EMAIL}">tours@tourvaranasi.com</a>
+            <a href="${WA}" target="_blank" rel="noopener">+91 74579 05011 · WhatsApp</a>
           </div>
         </div>
 
@@ -575,7 +582,7 @@
       normalizeContactLinks(document);
       ensureLanguageSwitcher();
       bindMenu(document);
-      ensureFloatingWhatsApp();
+      ensureFloatingEmail();
       return;
     }
 
@@ -585,7 +592,7 @@
       ensureHomepageFooterContact();
       ensureLanguageSwitcher();
       bindMenu(document);
-      ensureFloatingWhatsApp();
+      ensureFloatingEmail();
       return;
     }
 
@@ -604,7 +611,7 @@
     normalizeContactLinks(document);
     ensureLanguageSwitcher();
     bindMenu(document);
-    ensureFloatingWhatsApp();
+    ensureFloatingEmail();
   }
 
   if (document.readyState === 'loading') {

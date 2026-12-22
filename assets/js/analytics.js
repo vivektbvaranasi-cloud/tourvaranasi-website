@@ -83,13 +83,24 @@
     document.head.appendChild(script);
     emit('page_view');
   }
+  function assistantReferral() {
+    // Only report a known source. Ordinary Google visits cannot be attributed to Gemini.
+    const names = new Map([
+      ['chatgpt.com','chatgpt'], ['chat.openai.com','chatgpt'], ['chatgpt','chatgpt'],
+      ['gemini.google.com','gemini'], ['gemini','gemini'], ['perplexity.ai','perplexity'],
+      ['www.perplexity.ai','perplexity'], ['claude.ai','claude'], ['copilot.microsoft.com','copilot']
+    ]);
+    return names.get(campaign(context.utm_source).toLowerCase()) ||
+      names.get(context.referring_domain) || '';
+  }
   function emit(name, details) {
     // Never pass form answers, contact information or full query strings to GA.
     if (!enabled || consent !== 'granted') return;
+    const assistant = assistantReferral();
     window.gtag('event', name, Object.assign({
       send_to: measurementId, transport_type: 'beacon', page_path: currentPage,
       page_location: window.location.origin + currentPage
-    }, attribution(), details || {}));
+    }, attribution(), assistant ? { ai_referral: assistant } : {}, details || {}));
   }
   function consentControls() {
     if (!measurementId) return;
@@ -135,7 +146,7 @@
   function locationOf(link) {
     if (link.closest('[data-enquiry-location="tour-builder"]')) return 'tour_builder';
     if (link.closest('[data-enquiry-location="december-itinerary"]')) return 'december_itinerary';
-    if (link.closest('.tv-whatsapp-float')) return 'floating_button';
+    if (link.closest('.tv-email-float, .tv-whatsapp-float')) return 'floating_button';
     if (link.closest('footer, .tv-footer, .tvf-footer')) return 'footer';
     if (link.closest('.tv-top-contact-bar, .topbar')) return 'top_bar';
     if (link.closest('.hero, .page-hero, .journey-hero, .pmj-hero, .lang-hero')) return 'hero';
@@ -237,6 +248,10 @@
       if (!link) return;
       let url;
       try { url = new URL(link.href, window.location.origin); } catch (_) { return; }
+      if (url.protocol === 'mailto:' && url.pathname.toLowerCase() === 'tours@tourvaranasi.com') {
+        emit('email_click', { link_location: locationOf(link), contact_method: 'email' });
+        return;
+      }
       if (url.hostname === 'wa.me' && url.pathname === '/917457905011') {
         // Include only the public page path, never URL query parameters or form values.
         const last = drafts.get(link);

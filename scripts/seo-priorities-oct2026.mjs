@@ -72,10 +72,10 @@ function addNearArticleStart(html, slug, block, afterQuickAnswer) {
 
 const sarnathTour = '/tours/varanasi-sarnath-tour/';
 const sarnathPickupMessage = 'Please check a private half-day Sarnath trip from my hotel. Hotel or area: __. Date: __. Guests: __. I need to be back by: __. Please confirm the pickup point, return time and price.';
-const sarnathWhatsApp = 'https://wa.me/917457905011?text=' + encodeURIComponent(sarnathPickupMessage);
+const sarnathEmail = 'mailto:tours@tourvaranasi.com?subject=Sarnath%20pickup%20enquiry&body=' + encodeURIComponent(sarnathPickupMessage);
 const sarnathPlanner = (await readFile('scripts/partials/sarnath-planner.inc', 'utf8'))
   .replaceAll('{{minimum}}', '₹' + formatTourPrice(sarnathTour, 2))
-  .replaceAll('{{wa}}', esc(sarnathWhatsApp));
+  .replaceAll('{{email}}', esc(sarnathEmail));
 
 const aartiTour = '/tours/evening-prayer-ceremony/';
 const durations = [

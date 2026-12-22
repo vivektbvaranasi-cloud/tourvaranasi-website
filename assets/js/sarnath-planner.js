@@ -48,7 +48,7 @@
       send.setAttribute('aria-disabled','true');
     } else {
       send.removeAttribute('aria-disabled');
-      send.href='https://wa.me/917457905011?text='+encodeURIComponent(msg);
+      send.href='mailto:tours@tourvaranasi.com?subject=Sarnath%20pickup%20enquiry&body='+encodeURIComponent(msg);
     }
   }
   box.addEventListener('input',update);

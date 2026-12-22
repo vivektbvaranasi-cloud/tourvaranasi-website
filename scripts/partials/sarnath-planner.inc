@@ -29,12 +29,12 @@
     </div>
   </div>
   <div class="sp-bottom">
-    <div><a class="sp-go" href="{{wa}}" id="sp-send" target="_blank" rel="noopener noreferrer">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M21 11.5a9 9 0 0 1-13.25 7.94L3 21l1.41-4.97A9 9 0 1 1 21 11.5Z"/><path d="M8 7.3c-.5.5-.3 2 .4 3.3a9.5 9.5 0 0 0 4.6 4.5c1.8.9 3.6.6 3.9-.9l-2.8-1.4-1.2 1a8.3 8.3 0 0 1-3.4-3.4l1-1.2L9.3 7Z" stroke-width="1.1" fill="currentColor"/></svg>
-      Check availability on WhatsApp
+    <div><a class="sp-go" href="{{email}}" id="sp-send">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+      Check availability by email
     </a><div class="sp-hint">Review the draft before sending. No booking is made.</div></div>
     <a class="sp-details" href="/tours/varanasi-sarnath-tour/">Full itinerary and inclusions ↗</a>
   </div>
   <details class="sp-words"><summary>Preview your enquiry</summary><p id="sp-message"></p></details>
 </div>
-<noscript><p>Private Sarnath tour from {{minimum}} for two, including GST. <a href="#sarnath-pickup">See driving times</a> or <a href="{{wa}}">ask about pickup on WhatsApp</a>.</p></noscript>
+<noscript><p>Private Sarnath tour from {{minimum}} for two, including GST. <a href="#sarnath-pickup">See driving times</a> or <a href="{{email}}">ask about pickup by email</a>.</p></noscript>
