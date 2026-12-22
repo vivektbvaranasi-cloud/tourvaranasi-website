@@ -3,7 +3,7 @@ import { join, relative, sep } from 'node:path';
 
 const SITE = 'https://www.tourvaranasi.com';
 const LOCAL_CHECK = 'December 2026';
-const UPDATED = '2026-09-23';
+
 const SKIP_DIRS = new Set(['.git', '.netlify', 'node_modules']);
 const START = '<!-- TV_EEAT_START -->';
 const END = '<!-- TV_EEAT_END -->';
@@ -92,13 +92,13 @@ function ensureStylesheet(html) {
 
 function ensureAuthorMeta(html, isArticle) {
   if (!isArticle) return html;
-  const modified = (html.match(/"dateModified"\s*:\s*"([^"]+)"/i)||[])[1] || UPDATED;
+  const modified = (html.match(/"dateModified"\s*:\s*"([^"]+)"/i)||[])[1] || '';
   const existingPublished=(html.match(/<meta\b[^>]*property=["']article:published_time["'][^>]*content=["']([^"']+)["']/i)||[])[1] || (html.match(/"datePublished"\s*:\s*"([^"]+)"/i)||[])[1] || '';
   html=html.replace(/\s*<meta\b[^>]*name=["']author["'][^>]*>\s*/gi,'');
   html=html.replace(/\s*<meta\b[^>]*property=["']article:modified_time["'][^>]*>\s*/gi,'');
   html=html.replace(/\s*<meta\b[^>]*property=["']article:published_time["'][^>]*>\s*/gi,'');
   const published=existingPublished ? `<meta property="article:published_time" content="${existingPublished}"/>` : '';
-  const tags=`<meta name="author" content="Tour Varanasi Operations Team"/>${published}<meta property="article:modified_time" content="${modified}"/>`;
+  const tags=`<meta name="author" content="Tour Varanasi Operations Team"/>${published}${modified ? `<meta property="article:modified_time" content="${modified}"/>` : ''}`;
   return html.replace(/<\/head>/i,tags+'\n</head>');
 }
 

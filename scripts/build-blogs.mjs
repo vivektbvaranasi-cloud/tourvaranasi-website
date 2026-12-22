@@ -18,7 +18,6 @@ import { buddhistDestinations } from './destination-data-buddhist.mjs';
 import { westDestinations, destinationMediaOverrides } from './destination-data-west.mjs';
 
 const SITE = 'https://www.tourvaranasi.com';
-const TODAY = '2026-09-23';
 const BLOG_CSS = '/assets/css/blog-enhancements.css';
 
 const bySlug = new Map(
@@ -462,7 +461,7 @@ function renderNewArticle(article, header, footer) {
     '@type': 'BlogPosting',
     headline: article.title,
     description: article.description,
-    dateModified: article.modified || article.published || TODAY,
+    dateModified: article.modified || article.published || undefined,
     ...(article.published ? {datePublished: article.published} : {}),
     author: { '@type': 'Organization', name: 'Tour Varanasi' },
     publisher: { '@type': 'Organization', name: 'Tour Varanasi', url: SITE },
@@ -535,7 +534,8 @@ async function updateSitemap() {
       }
       continue;
     }
-    const entry = `  <url><loc>${loc}</loc><lastmod>${article.published || TODAY}</lastmod></url>\n`;
+    const lastmod = article.modified || article.published;
+    const entry = `  <url><loc>${loc}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>\n`;
     xml = xml.replace('</urlset>', `${entry}</urlset>`);
   }
   await writeFile('sitemap.xml', xml);
