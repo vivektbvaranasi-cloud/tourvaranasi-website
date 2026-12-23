@@ -1,3 +1,4 @@
+import { enquiryContactFields } from './enquiry-contact-fields.mjs';
 // Run after page generation/SEO edits, before form registration and asset versioning.
 import fs from 'node:fs';
 import { formatTourPrice } from './tour-rate.mjs';
@@ -22,13 +23,13 @@ function assets(html) {
 function clean(html) { return html.replace(/<!-- TV_QUOTE_PATH_START -->[\s\S]*?<!-- TV_QUOTE_PATH_END -->/g,''); }
 function form(route, interest, message, button, dates = '') {
   return `<form class="quote-form page-enquiry-form" name="journey-enquiry" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="company-website" data-page-enquiry="true" data-compact-enquiry="true">
-<input type="hidden" name="form-name" value="journey-enquiry"><input type="hidden" name="source_page" value="${route}"><input type="hidden" name="email"><input type="hidden" name="phone">
+<input type="hidden" name="form-name" value="journey-enquiry"><input type="hidden" name="source_page" value="${route}">
 <p class="hp" hidden><label>Leave this empty<input name="company-website" tabindex="-1" autocomplete="off"></label></p>
 <div class="full page-enquiry-context"><label for="quick-interest">Your enquiry</label><input id="quick-interest" name="journey-interest" value="${esc(interest)}" required><p class="page-enquiry-hint">Selected for you; change anything to suit your trip.</p></div>
 <div><label for="quick-dates">Travel dates <span>(if known)</span></label><input id="quick-dates" name="travel-dates" value="${dates}" placeholder="Dates or approximate month"></div>
 <div><label for="quick-guests">Number of guests <span>(if known)</span></label><input id="quick-guests" name="travellers" placeholder="e.g. 4 adults and 1 child"></div>
 <div><label for="quick-name">Your name</label><input id="quick-name" name="name" autocomplete="name" required></div>
-<div><label for="quick-contact">Email or WhatsApp number</label><input id="quick-contact" name="contact" required placeholder="Email, or number with country code" aria-describedby="quick-contact-hint"><small id="quick-contact-hint" class="page-enquiry-hint">Just one way to reach you is enough.</small></div>
+${enquiryContactFields('quick')}
 <div class="full"><label for="quick-message">Your message <span>— ready to send or edit</span></label><textarea id="quick-message" name="message" rows="4">${esc(message)}</textarea></div>
 <div class="full"><button type="submit">${button}</button><p class="page-enquiry-hint">No obligation to book. Our local team will reply personally with availability and a quotation. <a href="/privacy-policy/">Privacy policy</a></p></div></form>`;
 }

@@ -1,3 +1,4 @@
+import { enquiryContactFields } from './enquiry-contact-fields.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 const {experiences}=JSON.parse(fs.readFileSync('scripts/refresh-content.json','utf8'));
@@ -42,13 +43,13 @@ for(const file of walk()) {
   const id=`page-enquiry-${++index}`;total++;
   const anchor = brochureTour && index === 1 ? ' id="tour-enquiry"' : '';
   return `<form${anchor} class="quote-form page-enquiry-form" name="${esc(name)}" method="POST" action="/thank-you/" data-netlify="true" netlify-honeypot="company-website" data-page-enquiry="true">
-<input type="hidden" name="form-name" value="${esc(name)}"><input type="hidden" name="source_page" value="${esc(route)}"><input type="hidden" name="email"><input type="hidden" name="phone">
+<input type="hidden" name="form-name" value="${esc(name)}"><input type="hidden" name="source_page" value="${esc(route)}">
 <p class="hp" hidden><label>Leave this empty<input name="company-website" tabindex="-1" autocomplete="off"></label></p>
 <div class="full page-enquiry-context"><label for="${id}-interest">${isDestination?'Your destination':experience?'Your experience':generic[file]?'Your enquiry':'Your tour'}${duration?` <span class="page-enquiry-duration">${esc(duration)}</span>`:''}</label><input id="${id}-interest" name="journey-interest" value="${esc(interest)}" required aria-describedby="${id}-hint"><p id="${id}-hint" class="page-enquiry-hint">Already selected for you. You can change it here.</p></div>
 <div><label for="${id}-dates">Travel dates <span>(if known)</span></label><input id="${id}-dates" name="travel-dates" placeholder="Dates or approximate month"></div>
 <div><label for="${id}-guests">Number of guests <span>(if known)</span></label><input id="${id}-guests" name="travellers" placeholder="e.g. 2 adults and 1 child"></div>
 <div><label for="${id}-name">Your name</label><input id="${id}-name" name="name" autocomplete="name" required></div>
-<div><label for="${id}-contact">Email or WhatsApp number</label><input id="${id}-contact" name="contact" required placeholder="Email, or number with country code" aria-describedby="${id}-contact-hint"><small id="${id}-contact-hint" class="page-enquiry-hint">Just one way to reach you is enough.</small></div>
+${enquiryContactFields(id)}
 <div class="full"><label for="${id}-message">Your message <span>— ready to send or edit</span></label><textarea id="${id}-message" name="message" rows="3">${esc(draft)}</textarea></div>
 <div class="full"><button type="submit">${experience?'Plan my experience':isDestination?'Plan my visit':'Help plan my trip'}</button><p class="page-enquiry-hint">No obligation to book. Our local team will reply personally. <a href="/privacy-policy/">Privacy policy</a></p></div>
 </form>`;

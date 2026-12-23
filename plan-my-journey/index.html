@@ -127,16 +127,15 @@
   <div class="pmj-form-grid">
     <div class="pmj-form-intro">
       <h2>Ask our Varanasi team</h2>
-      <p>Tell us the trip or service you have in mind. Approximate dates are fine. We’ll reply by email or WhatsApp, whichever you share.</p>
+      <p>Tell us the trip or service you have in mind. Approximate dates are fine. We’ll email your itinerary and quotation.</p>
     </div>
 
     <form action="/thank-you/" class="quote-form pmj-form" data-page-enquiry="true" data-netlify="true" method="POST" name="plan-my-journey" netlify-honeypot="company-website">
       <input name="form-name" type="hidden" value="plan-my-journey"/>
-      <input name="email" type="hidden"/>
-      <input name="phone" type="hidden"/>
       <p class="hp" hidden><label>Leave this empty <input name="company-website" tabindex="-1" autocomplete="off"/></label></p>
       <div><label for="pmj-name">Your name</label><input autocomplete="name" id="pmj-name" name="name" required/></div>
-      <div><label for="pmj-contact">Email or WhatsApp number</label><input id="pmj-contact" name="contact" required placeholder="Email, or number with country code"/></div>
+      <div><label for="pmj-email">Email address (required)</label><input id="pmj-email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="you@example.com" pattern=".+@.+[.].+" title="Enter an email address such as you@example.com" required></div>
+<div><label for="pmj-phone">WhatsApp number (optional)</label><input id="pmj-phone" name="phone" type="tel" autocomplete="tel" placeholder="Include country code"></div>
       <div class="full"><label for="pmj-request">What would you like to plan?</label><textarea id="pmj-request" name="message" rows="3" required placeholder="For example, two days in Varanasi for my parents, with a guide and a sunrise boat."></textarea></div>
       <details class="pmj-options full" id="trip-details">
         <summary>Add trip details (optional)</summary>

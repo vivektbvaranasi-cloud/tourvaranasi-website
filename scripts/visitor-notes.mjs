@@ -30,9 +30,6 @@ for (const route of routes) {
     .replace(/(<a [^>]*href="https:\/\/wa\.me\/917457905011[^"]*"[^>]*>[^<]*<\/a>)(\s*)(<a href="mailto:tours@tourvaranasi.com">tours@tourvaranasi.com<\/a>)/g,'$3$2$1')
     .replace(/<a class="tv-quote-button tv-quote-secondary" href="https:\/\/wa\.me\/[^"]+"[^>]*>Ask on WhatsApp<\/a>/g,link('Email for a quote','tv-quote-button tv-quote-secondary'))
     .replace(/<a class="btn" href="https:\/\/wa\.me\/[^"]+"[^>]*>WhatsApp Us<\/a>/g,link('Email our team','btn'))
-    .replaceAll('Email or WhatsApp number</label>','Email preferred, or WhatsApp number</label>')
-    .replaceAll('Just one way to reach you is enough.', 'Email helps us keep your itinerary and quotation together.')
-    .replace('We’ll reply by email or WhatsApp, whichever you share.', 'Please leave your email so we can send your itinerary and quotation together.')
     .replace(/(<div class="lang-actions">)<a class="lang-btn" (href="https:\/\/wa.me\/[^>]+>[^<]*<\/a>)\s*<a class="lang-mail" (href="mailto:tours@tourvaranasi.com"[^>]*>[^<]*<\/a>)/g,'$1<a class="lang-btn" $3<a class="lang-mail" $2');
   if (route === '/') html = html.replace('<a class="button button-accent" href="/plan-my-journey/">Plan my private trip</a>',link('Email for a private trip','button button-accent'));
   // Keep the guide's tailored questions and transfer them to the email draft.
@@ -67,7 +64,7 @@ for (const route of routes) {
     counts[month?'months':'answers']++;
   }
   if (route === "/") html = mobileHome(html);
-  html = mobileHero(html).replaceAll('name="contact" required', 'name="contact" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" required');
+  html = mobileHero(html);
   if (html!==before) fs.writeFileSync(file,html);
   counts.pages++;
 }

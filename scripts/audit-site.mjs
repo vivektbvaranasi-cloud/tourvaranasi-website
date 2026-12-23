@@ -80,6 +80,16 @@ for(const file of htmlFiles){
   const isVerification=/^\/google[a-z0-9]+\.html$/i.test(url);
   if(isVerification) continue;
 
+  for (const [, formTag, body] of html.matchAll(/(<form\b[^>]*>)([\s\S]*?)<\/form>/gi)) {
+    if (!/\b(?:data-)?netlify(?:=|\s|>)/i.test(formTag)) continue;
+    const emails = [...body.matchAll(/<input\b[^>]*>/gi)]
+      .map(match => match[0]).filter(tag => attrs(tag).get('name') === 'email');
+    if (emails.length !== 1 || attrs(emails[0]).get('type') !== 'email' ||
+        !/\srequired(?=[\s=/>])/i.test(emails[0]) || /\s(?:disabled|hidden)(?=[\s=/>])/i.test(emails[0])) {
+      errors.push(`${url}: ${attrs(formTag).get('name')} needs one visible required email input`);
+    }
+  }
+
   // Any new root *-hero family must be deliberately added to the shared photo-contrast CSS.
   const heroClasses=new Set();
   for(const m of html.matchAll(/\bclass=(["'])(.*?)\1/gi)){

@@ -1,3 +1,4 @@
+import { enquiryContactFields } from './enquiry-contact-fields.mjs';
 import { readFileSync } from 'node:fs';
 import { formatTourPrice } from './tour-rate.mjs';
 
@@ -15,7 +16,7 @@ function enquiry(title, lead) {
       <input type="hidden" name="form-name" value="journey-enquiry">
       <p hidden><label>Leave this empty <input name="company-website"></label></p>
       <label>Your name <input name="name" required></label>
-      <label>Email or WhatsApp <input name="contact" required></label>
+      ${enquiryContactFields('price-enquiry')}
       <input type="hidden" name="journey-interest" value="${title}">
       <button type="submit">Request my private quotation</button>
     </form>

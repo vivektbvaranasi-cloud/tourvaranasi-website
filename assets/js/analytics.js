@@ -197,18 +197,6 @@
   }
   const pending = new WeakSet();
   const completed = new WeakSet();
-  // A single contact field keeps quick enquiries short; retain the delivery fields.
-  function prepareQuickContact(form) {
-    if (form.dataset.pageEnquiry !== 'true') return true;
-    const input = form.elements.namedItem('contact');
-    const value = input.value.trim();
-    const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
-    const phone = /^[+\d\s().-]+$/.test(value) && value.replace(/\D/g, '').length >= 7 && value.replace(/\D/g, '').length <= 15;
-    input.setCustomValidity(email || phone ? '' : 'Please enter an email address or a WhatsApp number with country code.');
-    form.elements.namedItem('email').value = email ? value : '';
-    form.elements.namedItem('phone').value = phone ? value : '';
-    return email || phone;
-  }
   // Record milestones only. Never pass field names, contact details or values.
   const started = new Set();
   const invalid = new WeakSet();
@@ -238,15 +226,11 @@
     });
     started.clear();
   });
-  document.addEventListener('input', function (event) {
-    start(event);
-    if (event.target.name === 'contact' && event.target.form?.dataset.pageEnquiry === 'true') prepareQuickContact(event.target.form);
-  });
+  document.addEventListener('input', start);
   async function submit(event) {
     const form = event.target;
     if (!(form instanceof HTMLFormElement) || !FORM_NAMES.has(form.getAttribute('name')) || event.defaultPrevented) return;
     event.preventDefault();
-    prepareQuickContact(form);
     if (pending.has(form) || completed.has(form) || !form.reportValidity()) return;
     const honeypot = form.querySelector('[name="company-website"]');
     if (honeypot && honeypot.value) return;
