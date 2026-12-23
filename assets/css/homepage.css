@@ -32,7 +32,7 @@
 }
 :root .tour-home .home-opening h1 {
   margin: 0 0 18px;
-  font: 400 clamp(3.5rem, 5.3vw, 5.25rem)/1.01 Georgia, serif !important;
+  font: 400 clamp(2.9rem, 4.6vw, 4.55rem)/1.05 Georgia, serif !important;
   letter-spacing: -.055em !important;
   color: var(--home-ink) !important;
 }
@@ -47,9 +47,10 @@
 .home-river-photo { margin: 0; }
 .home-river-photo img {
   width: 100%;
-  height: clamp(385px, 32vw, 510px);
+  height: auto;
+  aspect-ratio: 8 / 5;
   object-fit: cover;
-  object-position: 59% center;
+  object-position: 32% 50%;
 }
 .home-river-photo figcaption {
   margin-top: 6px;
@@ -78,7 +79,33 @@
   scroll-margin-top: 95px;
 }
 
-.tour-home .city-tour-photo { aspect-ratio: 2.1; }
+.tour-home .city-tour-photo { aspect-ratio: 3 / 2; }
+.tour-home .city-with-photo {
+  display: grid;
+  grid-template-columns: clamp(9rem, 17vw, 13.5rem) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(16px, 3vw, 40px);
+}
+.city-with-photo > img {
+  grid-column: 1;
+  grid-row: 1;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+.city-with-photo > div { grid-column: 2; grid-row: 1; }
+.tour-home .featured-city-tours .tv-visit-note {
+  width: 100%;
+  margin: 0 0 30px;
+}
+.tour-home .review-grid {
+  display: block;
+  width: min(var(--home-width), 740px);
+  margin-inline: auto;
+}
+.tour-home .review-quote .verified-review-link { display: inline-block; margin-top: 12px; }
+
 .tour-home :is(.button, .lang-btn, .page-enquiry-form button[type=submit]),
 .tour-home .site-header .navlinks .nav-cta {
   background: var(--home-teal) !important;
@@ -148,7 +175,7 @@
   .home-opening-copy > p:not(.home-opening-label) { margin-bottom: 15px; font-size: 1rem; }
   .home-opening .hero-actions { gap: 8px 15px; }
   .home-river-photo { margin-top: 20px; }
-  .home-river-photo img { height: clamp(172px, 49vw, 300px); }
+  .tour-home .city-with-photo { grid-template-columns: min(34%, 9rem) minmax(0, 1fr); }
 
   .home-trust > span:nth-child(2) { display: none; }
   .tour-home .city-tour-row { padding-top: 23px; }

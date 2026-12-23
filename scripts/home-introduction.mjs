@@ -1,10 +1,8 @@
 const introduction = `<!-- TV_HOME_INTRO_START -->
 <section class="home-welcome" aria-labelledby="home-welcome-title">
   <div class="home-welcome-inner">
-    <h2 id="home-welcome-title">Begin in Varanasi. Discover more of India with us.</h2>
-    <p>Some journeys stay with you long after you return home—the first light on the Ganges, a quiet moment in a temple courtyard, or a conversation over chai in an old Banarasi lane. Based in Varanasi, we help you discover the places, people and everyday traditions that make this city special, with time to pause and enjoy what draws you in.</p>
-    <p>Your journey can take you further: to the sacred temples of Ayodhya, the rivers meeting at Prayagraj, and the gracious architecture and welcoming tables of Lucknow. Follow the Buddha’s footsteps through Sarnath, Bodh Gaya, Rajgir, Nalanda, Kushinagar and Lumbini, or explore Delhi, the beauty of Agra and the devotional heart of Mathura and Vrindavan.</p>
-    <p>Whether you join us for a day or travel with us for longer, we take care of the details—from local guides and private transport to helping you choose the right places to stay. Share what brings you here, and we’ll help shape a journey that feels personal to you.</p>
+    <h2 id="home-welcome-title">Where to go after Varanasi</h2>
+    <p>Continue to Prayagraj and Ayodhya for a pilgrimage, or travel from Sarnath to Bodh Gaya on the Buddhist circuit. Our team can arrange the guides, drives and overnight stops around your dates.</p>
   </div>
 </section>
 <section class="home-reviews-strip" aria-labelledby="home-reviews-title">

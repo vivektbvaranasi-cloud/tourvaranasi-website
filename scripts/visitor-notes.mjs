@@ -31,7 +31,6 @@ for (const route of routes) {
     .replace(/<a class="tv-quote-button tv-quote-secondary" href="https:\/\/wa\.me\/[^"]+"[^>]*>Ask on WhatsApp<\/a>/g,link('Email for a quote','tv-quote-button tv-quote-secondary'))
     .replace(/<a class="btn" href="https:\/\/wa\.me\/[^"]+"[^>]*>WhatsApp Us<\/a>/g,link('Email our team','btn'))
     .replace(/(<div class="lang-actions">)<a class="lang-btn" (href="https:\/\/wa.me\/[^>]+>[^<]*<\/a>)\s*<a class="lang-mail" (href="mailto:tours@tourvaranasi.com"[^>]*>[^<]*<\/a>)/g,'$1<a class="lang-btn" $3<a class="lang-mail" $2');
-  if (route === '/') html = html.replace('<a class="button button-accent" href="/plan-my-journey/">Plan my private trip</a>',link('Email for a private trip','button button-accent'));
   // Keep the guide's tailored questions and transfer them to the email draft.
   // Only change primary sales links, never a phone number or a translated WhatsApp fallback.
   html = html.replace(/<a\b([^>]*?)href="https:\/\/wa\.me\/917457905011\?text=([^"]+)"([^>]*)>([^<>]+)<\/a>/gi,
@@ -49,7 +48,7 @@ for (const route of routes) {
     const extra = planning ? ' <a href="'+target+'">'+escape(label)+'</a>.' : '';
     const contact = '<p class="tv-note-contact">'+link('Email '+inbox)+'<span>'+team+'</span></p>';
     const note = marker+'<section class="tv-visit-note" aria-labelledby="tv-visit-question"><h2 id="tv-visit-question">'+escape(question)+'</h2><p>'+escape(answer)+extra+'</p>'+contact+'</section><!-- end tv-planning-note -->';
-    const anchors = month ? ['<!-- TV_UNIFIED_FOOTER_START -->','<footer'] :
+    const anchors = route === '/' ? ['<!-- TV_HOME_STAY_ADVICE -->'] : month ? ['<!-- TV_UNIFIED_FOOTER_START -->','<footer'] :
       ['<section class="section faq-section"', '<section class="new-tour-form"', '<section class="mini-enquiry"', '<section class="final-cta"', '<section class="cta"', '<section class="tv-planning"', '<section class="quote-wrap"', '</main>', '<!-- TV_UNIFIED_FOOTER_START -->','<footer'];
     const point = anchors.map(a=>html.indexOf(a)).filter(i=>i>=0);
     if (!point.length) throw new Error('No placement found on '+route);
