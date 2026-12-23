@@ -29,6 +29,10 @@ for(const file of walk()) {
   html = html.replace(/<h2>Plan this tour<\/h2>[\s\S]*?<\/section>/i, section =>
    section.replace(plannerLink, '<form name="journey-enquiry" method="POST" data-netlify="true"></form>'));
  }
+ const optionalArrangements = route === '/tours/varanasi-tour-in-two-days/';
+ const messageLabel = optionalArrangements
+   ? 'Is there anything you’d especially like us to arrange? <span>(optional)</span>'
+   : 'Your message <span>— ready to send or edit</span>';
  const experience=experiences.find(e=>e.url===route);
  const isDestination=file.startsWith('destinations/');
  const interest=generic[file]?.[0]||(isDestination?`${title} private visit`:title);
@@ -50,7 +54,7 @@ for(const file of walk()) {
 <div><label for="${id}-guests">Number of guests <span>(if known)</span></label><input id="${id}-guests" name="travellers" placeholder="e.g. 2 adults and 1 child"></div>
 <div><label for="${id}-name">Your name</label><input id="${id}-name" name="name" autocomplete="name" required></div>
 ${enquiryContactFields(id)}
-<div class="full"><label for="${id}-message">Your message <span>— ready to send or edit</span></label><textarea id="${id}-message" name="message" rows="3">${esc(draft)}</textarea></div>
+<div class="full"><label for="${id}-message">${messageLabel}</label><textarea id="${id}-message" name="message" rows="3">${optionalArrangements ? '' : esc(draft)}</textarea></div>
 <div class="full"><button type="submit">${experience?'Plan my experience':isDestination?'Plan my visit':'Help plan my trip'}</button><p class="page-enquiry-hint">No obligation to book. Our local team will reply personally. <a href="/privacy-policy/">Privacy policy</a></p></div>
 </form>`;
  });
