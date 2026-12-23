@@ -79,6 +79,19 @@
   scroll-margin-top: 95px;
 }
 
+.tour-home .tour-hotel-note {
+  margin: 0 0 24px;
+  padding: 12px 16px;
+  border-inline-start: 3px solid var(--home-teal);
+  background: #f3f7f5;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+.tour-home .tour-hotel-note a { color: var(--home-teal); text-decoration: underline; text-underline-offset: .16em; }
+.tour-home .featured-city-tours .experiences {
+  padding: 18px 0 26px !important;
+  border-top: 0;
+}
 .tour-home .city-tour-photo { aspect-ratio: 3 / 2; }
 .tour-home .city-with-photo {
   display: grid;

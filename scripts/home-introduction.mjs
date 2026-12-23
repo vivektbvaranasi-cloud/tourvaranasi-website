@@ -21,7 +21,7 @@ const introduction = `<!-- TV_HOME_INTRO_START -->
 export function refreshHomeIntroduction(html) {
   html=html.replace(/<!-- TV_HOME_INTRO_START -->[\s\S]*?<!-- TV_HOME_INTRO_END -->\s*/g,'');
   html=html.replace(/<section\b[^>]*class="intro section-white"[^>]*>[\s\S]*?<\/section>\s*/g,'');
-  const experiences = '<section class="experiences section-sand">';
-  if (!html.includes(experiences)) throw new Error('Homepage experiences section missing.');
-  return html.replace(experiences, introduction + '\n' + experiences);
+  const team = '<section class="local section-sage">';
+  if (!html.includes(team)) throw new Error('Homepage team section missing.');
+  return html.replace(team, introduction + '\n' + team);
 }
