@@ -39,12 +39,16 @@
           <p id="bp-conditions"></p>
           <p class="bp-fine">We confirm timings, access and the final price for your dates. Boating depends on river conditions.</p>
           <a id="bp-enquire">Check availability by email</a>
-          <div class="bp-download">
+          <form class="bp-download" id="bp-request" name="itinerary-downloads" method="POST" data-netlify="true" netlify-honeypot="website" data-brochure-request="Varanasi">
+            <input type="hidden" name="form-name" value="itinerary-downloads">
+            <input type="hidden" name="itinerary" value="Personalised Varanasi itinerary">
+            {{PDF_FIELDS}}
             <label>Name on PDF <small>Optional</small>
               <input type="text" id="bp-name" maxlength="56" autocomplete="off" placeholder="Guest name" aria-describedby="bp-local">
             </label>
-            <button type="button" id="bp-pdf">Download PDF ↓</button>
-          </div>
+            <button type="submit" id="bp-pdf">Download PDF ↓</button>
+            <p class="bp-fine">We’ll use your email and travel requirements to follow up on your request. <a href="/privacy-policy/">Privacy policy</a></p>
+          </form>
           <span class="bp-fine" id="bp-local">The name stays on your device. It appears only on your itinerary.</span>
           <p id="bp-status" role="status"></p>
         </div>

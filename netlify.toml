@@ -56,3 +56,6 @@
 
 # deploy-sync: foreigners-blog-canonical
 # deploy-sync: exact-foreigners-route
+
+[functions."itinerary-pdf"]
+  included_files = ["downloads/*.pdf"]

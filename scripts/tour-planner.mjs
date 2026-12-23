@@ -1,5 +1,6 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import assert from 'node:assert/strict';
+import { pdfRequestFields } from './pdf-request-fields.mjs';
 
 const catalogue = JSON.parse(readFileSync('scripts/tour-pricing.json', 'utf8'));
 assert.ok(catalogue.gstIncluded && catalogue.currency === 'INR');
@@ -43,6 +44,7 @@ const extras = [
 }).join('\n');
 const fourDay = rate('/tours/4-days-varanasi-tour/');
 const builder = readFileSync('scripts/partials/tour-planner.inc', 'utf8').trim()
+  .replace('{{PDF_FIELDS}}', pdfRequestFields('bp', '/tours/'))
   .replace('{{CHOICES}}', choices).replace('{{EXTRAS}}', extras).replace('{{FOUR_DAY}}', price(fourDay));
 function update(file, pattern, replacement) {
   const html = readFileSync(file, 'utf8');

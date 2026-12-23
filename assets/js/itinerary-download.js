@@ -13,12 +13,13 @@
     button.disabled = true;
     status.textContent = 'Preparing your download…';
     try {
-      const response = await fetch('/', {
+      const response = await fetch(form.action, {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: new URLSearchParams(new FormData(form)).toString(),
       });
-      if (!response.ok) throw new Error('Submission failed');
+      if (!response.ok || response.headers.get('Content-Type')?.split(';')[0] !== 'application/pdf') throw new Error('Download unavailable');
+      download.href = URL.createObjectURL(await response.blob());
     } catch {
       button.disabled = false;
       status.textContent = 'Your request could not be confirmed. Please check your connection and try again.';

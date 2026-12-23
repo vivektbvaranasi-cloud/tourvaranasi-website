@@ -13,7 +13,10 @@
   field('start').min = today;
   field('start').max = '9999-12-29';
   const pdf = field('pdf'), send = field('enquire');
+  const form = field('request');
   let busy = false;
+  let acceptedRequest;
+
 
   function itinerary(length, focus, friday) {
     const priority = {
@@ -116,15 +119,28 @@
       url:'https://www.tourvaranasi.com' + option.dataset.url
     };
   }
-  pdf.addEventListener('click', async () => {
-    if (busy) return;
+  form.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (busy || !form.reportValidity() || form.elements.website.value) return;
     const plan = refresh();
     if (!plan) return;
     busy = pdf.disabled = true;
     pdf.textContent = 'Preparing…';
+    const guestName = field('name').value.trim();
+    form.dataset.durationDays = String(plan.days.length);
+    form.elements.itinerary.value = 'Personalised ' + plan.days.length + '-day Varanasi itinerary · ' + plan.subtitle;
+    const body = new URLSearchParams(new FormData(form)).toString();
     try {
+      if (body !== acceptedRequest) {
+        const response = await fetch('/', {
+          method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body,
+        });
+        if (!response.ok) throw new Error('Submission failed');
+        acceptedRequest = body;
+        form.dispatchEvent(new Event('tv:brochure-accepted', { bubbles: true }));
+      }
       // This field is never part of a form submission, URL, message or analytics event.
-      await window.TVItineraryPDF.download({...plan, name:field('name').value.trim()});
+      await window.TVItineraryPDF.download({...plan, name:guestName});
     } catch {
       field('status').textContent = 'We could not create your PDF. Try again or request your itinerary by email.';
     } finally {
@@ -134,7 +150,7 @@
     }
   });
   function onEdit(event) {
-    if (event.target !== field('name')) refresh();
+    if (!form.contains(event.target)) refresh();
   }
   root.addEventListener('input', onEdit);
   root.addEventListener('change', onEdit);

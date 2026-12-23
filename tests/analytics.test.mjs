@@ -128,9 +128,9 @@ test('a PDF retry unlocks the download and counts only the successful request',a
   form.dispatchEvent=event=>x.listeners[event.type]({target:form});
   const params=new URLSearchParams({email:'private@example.com',itinerary:'1-day Ayodhya itinerary'});
   vm.runInNewContext(brochureScript,{
-    document:{querySelector:()=>form}, Event, URLSearchParams,
+    document:{querySelector:()=>form}, Event, URL, URLSearchParams,
     FormData:class { constructor(){return params;} },
-    fetch:async()=>({ok:online})
+    fetch:async()=>({ok:online,headers:new Headers({'Content-Type':'application/pdf'}),blob:async()=>new Blob(['%PDF-'])})
   });
   const send=()=>form.listeners.submit({preventDefault(){}});
   await send();

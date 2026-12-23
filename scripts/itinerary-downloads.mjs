@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { formatTourPrice } from './tour-rate.mjs';
-import { sourceFields } from './enquiry-source-fields.mjs';
+import { pdfRequestFields } from './pdf-request-fields.mjs';
 
 const durations = ['one-day', 'two-days', 'three-days'];
 const start = '<!-- TV_BROCHURE_START -->';
@@ -26,7 +26,7 @@ for (const city of ['Varanasi', 'Ayodhya', 'Lucknow']) {
     if (![pdf, cover].every(asset => fs.existsSync('.' + asset))) throw new Error('Missing brochure or cover for ' + route);
     const name = `${days}-day ${city} itinerary`;
     const offer = '₹' + formatTourPrice(route, 2);
-    const download = `<a class="tv-pdf-file" href="${pdf}" download="${id}.pdf">Download the PDF</a>`;
+    const download = `<a class="tv-pdf-file" download="${id}.pdf">Download the PDF</a>`;
     const box = `${start}
 <section class="tv-pdf-box" id="itinerary-pdf" aria-labelledby="tv-pdf-title">
   <img class="tv-pdf-cover" src="${cover}" alt="" width="286" height="405" loading="lazy" decoding="async">
@@ -36,17 +36,12 @@ for (const city of ['Varanasi', 'Ayodhya', 'Lucknow']) {
     <p class="tv-pdf-price">PDF quote from ${offer} for two · GST included</p>
   </div>
   <div class="tv-pdf-controls">
-    <form name="itinerary-downloads" method="POST" action="/thank-you/#${id}" data-netlify="true" netlify-honeypot="website" data-brochure-request="${city}" data-duration-days="${days}">
-      <input type="hidden" name="form-name" value="itinerary-downloads">
-      <input type="hidden" name="itinerary" value="${name}">
-      ${sourceFields.map(field => `<input type="hidden" name="${field}" value="${field === 'source_page' ? route : ''}">`).join('\n      ')}
-      <p hidden><label>Leave this field empty<input name="website" tabindex="-1" autocomplete="off"></label></p>
-      <label class="tv-pdf-label" for="tv-pdf-email">Email address</label>
+    <form name="itinerary-downloads" method="POST" action="${pdf}" data-brochure-request="${city}" data-duration-days="${days}">
       <div class="tv-pdf-fields">
-        <input id="tv-pdf-email" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="you@example.com" required maxlength="254" pattern="[^@\\s]+@[^@\\s]+\\.[^@\\s]+" title="Enter an email address such as you@example.com">
+        ${pdfRequestFields('tv-pdf', route)}
         <button type="submit">Get my PDF</button>
       </div>
-      <p class="tv-pdf-privacy">We record your email with this itinerary request. <a href="/privacy-policy/">Privacy policy</a></p>
+      <p class="tv-pdf-privacy">We’ll use these details to follow up on your itinerary request. <a href="/privacy-policy/">Privacy policy</a></p>
     </form>
     <p class="tv-pdf-status" role="status" aria-live="polite"></p>
     <div class="tv-pdf-result" hidden>${download}</div>
@@ -62,10 +57,10 @@ ${end}`;
     html = html.replace(priceLink, priceLink + '<a data-brochure-shortcut href="#itinerary-pdf">Get the PDF</a>');
     html = withCss(html).replace('</body>', `<script defer src="${script}"></script>\n</body>`);
     fs.writeFileSync(file, html);
-    receipts.push(`<section class="tv-pdf-receipt" id="${id}"><h2>Your ${name} is ready</h2><p>Save the photo itinerary and starting quote for two guests.</p>${download}</section>`);
+    receipts.push(`<section class="tv-pdf-receipt" id="${id}"><h2>Your ${name}</h2><a class="tv-pdf-file" href="${route}#itinerary-pdf">Request the PDF</a></section>`);
   }
 }
-// Native form submissions land here with the matching fragment, including when JavaScript is off.
+// Keep previous receipt bookmarks pointing to the corresponding request form.
 const thanks = 'thank-you/index.html';
 let html = clear(fs.readFileSync(thanks, 'utf8'));
 if (!/<main class="thankyou"[^>]*>/.test(html)) throw new Error('Missing thank-you page layout');
