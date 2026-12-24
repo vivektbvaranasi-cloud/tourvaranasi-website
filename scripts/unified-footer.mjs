@@ -40,7 +40,7 @@ const footer=`<!-- TV_UNIFIED_FOOTER_START -->
       <div class="tvf-col">
         <h4>Tour Varanasi</h4>
         <a href="/about-us/">About Us</a>
-        <a href="/tour-varanasi-contact/">Contact</a>
+        <a href="/plan-my-journey/">Contact</a>
         <a href="/legal/">Legal</a>
         <a href="/privacy-policy/">Privacy Policy</a>
         <a href="/sitemap.xml">Sitemap</a>
@@ -99,7 +99,10 @@ let changed=0;
 for(const file of walk(root)){
   let html=fs.readFileSync(file,'utf8');
   const original=html;
-  html=replaceFooter(html);
+  // Older navigation menus still link to the retired About and Contact pages.
+  html=replaceFooter(html)
+    .replaceAll('href="/about-tour-varanasi/"','href="/about-us/"')
+    .replaceAll('href="/tour-varanasi-contact/"','href="/plan-my-journey/"');
   if(html.includes('tvf-footer') && !html.includes(CSS) && /<\/head>/i.test(html)){
     html=html.replace(/<\/head>/i,`${cssTag}\n</head>`);
   }
