@@ -2,7 +2,7 @@
 // Distances and winter normals come from the district and IMD tables linked in each guide.
 import { readFile, writeFile } from 'node:fs/promises';
 
-const revised = '2026-12-22';
+const revised = '2026-12-24';
 const guides = {
   'sarnath-from-varanasi': {
     title: 'Varanasi to Sarnath Distance by Road: 10 km & Travel Time',
@@ -17,10 +17,9 @@ const guides = {
     lead: 'Pack a warm layer for the ghats at dawn and after sunset. Keep a second morning free for the river if fog delays boats, and use the warmer afternoons for the old city or Sarnath.'
   },
   'how-many-days-in-varanasi': {
-    title: 'How Many Days in Varanasi? 2 vs 3 Days for a First Visit',
-    description: 'Two full days in Varanasi cover the ghats, Kashi Vishwanath, Ganga Aarti and Sarnath. Compare 1–4 days and see when an extra night helps.',
-    lead: 'Plan two full days for a first visit, or three for a slower pace. If you arrive on Friday evening and leave on Sunday morning, two hotel nights give you just one full sightseeing day.',
-    hindi: '<aside lang="hi" class="quick-answer"><strong>बनारस में घूमने के लिए कितने दिन चाहिए?</strong><p>पहली बार बनारस आ रहे हैं तो दो पूरे दिन रखें। पहले दिन काशी विश्वनाथ मंदिर, घाट और शाम की गंगा आरती के लिए समय निकालें। दूसरे दिन सुबह नाव की सवारी और फिर सारनाथ जा सकते हैं। बुज़ुर्गों के साथ आराम से घूमने के लिए तीन दिन बेहतर हैं।</p></aside>'
+    title: 'How Many Days in Varanasi? 1, 2 or 3 Days by Arrival Time',
+    description: 'Arriving late or leaving early? Count your mornings and evenings to fit in Kashi Vishwanath, Ganga Aarti, a boat ride and Sarnath.',
+    lead: 'One full day gives you a morning for darshan and an evening for Aarti. Allow two days to include Sarnath, or three if your parents would prefer a rest after lunch.'
   },
   'varanasi-to-ayodhya-by-road': {
     title: 'Varanasi to Ayodhya Distance by Road: 200–220 km by Car',

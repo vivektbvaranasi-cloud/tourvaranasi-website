@@ -1,3 +1,4 @@
+import { familyGuides, preparePlanning, finishPlanning } from './visitor-planning.mjs';
 import { monthlyGuides } from './monthly-guides-2027.mjs';
 import { varanasiGuides } from './varanasi-guides-dec-2026.mjs';
 import { pilgrimageFoodArticles } from './pilgrimage-food-articles.mjs';
@@ -322,7 +323,9 @@ const additionalGuides = [
   {n: 27, url:'/blogs/post/kashi-vishwanath-temple-darshan-guide/', title:'Kashi Vishwanath Temple Guide', description:'Practical advice on darshan, lockers, the final approach and temple planning.', hero:'/assets/images/user/kashi-vishwanath-corridor-aerial.webp', group:'Varanasi essentials'},
   {n: 28, url:'/blogs/post/varanasi-airport-to-ghats-hotels-guide/', title:'Varanasi Airport to Ghats & Hotels', description:'Plan your airport transfer with realistic hotel access, porterage and riverfront arrangements.', hero:'/assets/images/user/varanasi-airport-terminal.webp', group:'Varanasi essentials'}
 ];
-const allArticles = [...existingArticles, ...newArticles, ...commercialArticles, ...seasonalArticles, ...regionalLuxuryArticles, ...pricingArticles, ...priceIntentArticles, ...ayodhyaPlanningArticles, ...lucknowPlanningArticles, ...pilgrimageFoodArticles, ...deogharArticles, ayodhyaWheelchairArticle, ...weeklyArticles, ...varanasiGuides, ...monthlyGuides, ...additionalGuides].sort((a, b) => (b.published || '').localeCompare(a.published || '') || (b.publicationOrder || 0) - (a.publicationOrder || 0) || a.n - b.n);
+const allArticles = [...familyGuides, ...existingArticles, ...newArticles, ...commercialArticles, ...seasonalArticles, ...regionalLuxuryArticles, ...pricingArticles, ...priceIntentArticles, ...ayodhyaPlanningArticles, ...lucknowPlanningArticles, ...pilgrimageFoodArticles, ...deogharArticles, ayodhyaWheelchairArticle, ...weeklyArticles, ...varanasiGuides, ...monthlyGuides, ...additionalGuides].sort((a, b) => (b.published || '').localeCompare(a.published || '') || (b.publicationOrder || 0) - (a.publicationOrder || 0) || a.n - b.n);
+
+preparePlanning(allArticles);
 
 function esc(value = '') {
   return String(value)
@@ -478,7 +481,7 @@ function renderNewArticle(article, header, footer) {
     ]
   });
 
-  const head = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>${esc(article.seoTitle || article.title + " | Tour Varanasi Travel Guide")}</title><meta content="${esc(article.description)}" name="description"/><meta content="index,follow" name="robots"/><link href="${canonical}" rel="canonical"/><meta content="article" property="og:type"/><meta content="${esc(article.title)}" property="og:title"/><meta content="${esc(article.description)}" property="og:description"/><meta content="${canonical}" property="og:url"/><meta content="${absoluteImage(article.hero)}" property="og:image"/><meta content="summary_large_image" name="twitter:card"/><meta content="${esc(article.title)}" name="twitter:title"/><meta content="${esc(article.description)}" name="twitter:description"/><meta content="${absoluteImage(article.hero)}" name="twitter:image"/><link as="image" href="${article.hero}" rel="preload"/><link href="/assets/favicon.svg" rel="icon" type="image/svg+xml"/><link href="/assets/css/style.css" rel="stylesheet"/><link href="${BLOG_CSS}" rel="stylesheet"/><script type="application/ld+json">${schema}</script><script type="application/ld+json">${breadcrumbs}</script></head>`;
+  const head = `<!DOCTYPE html><html lang="${article.lang || 'en'}"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>${esc(article.seoTitle || article.title + " | Tour Varanasi Travel Guide")}</title><meta content="${esc(article.description)}" name="description"/><meta content="index,follow" name="robots"/><link href="${canonical}" rel="canonical"/><meta content="article" property="og:type"/><meta content="${esc(article.title)}" property="og:title"/><meta content="${esc(article.description)}" property="og:description"/><meta content="${canonical}" property="og:url"/><meta content="${absoluteImage(article.hero)}" property="og:image"/><meta content="summary_large_image" name="twitter:card"/><meta content="${esc(article.title)}" name="twitter:title"/><meta content="${esc(article.description)}" name="twitter:description"/><meta content="${absoluteImage(article.hero)}" name="twitter:image"/><link as="image" href="${article.hero}" rel="preload"/><link href="/assets/favicon.svg" rel="icon" type="image/svg+xml"/><link href="/assets/css/style.css" rel="stylesheet"/><link href="${BLOG_CSS}" rel="stylesheet"/><script type="application/ld+json">${schema}</script><script type="application/ld+json">${breadcrumbs}</script></head>`;
 
   const finalHead = article.editorial ? head.replace('</head>', '<link rel="stylesheet" href="/assets/css/editorial-articles.css"></head>') : head;
   return `${finalHead}<body>${header}${body}${footer}`;
@@ -556,7 +559,7 @@ for (const article of existingArticles) {
   results.push([article.n, words, 'enhanced']);
 }
 
-for (const article of [...newArticles, ...commercialArticles, ...seasonalArticles, ...regionalLuxuryArticles, ...pricingArticles, ...priceIntentArticles, ...ayodhyaPlanningArticles, ...lucknowPlanningArticles, ...pilgrimageFoodArticles, ...deogharArticles, ayodhyaWheelchairArticle, ...weeklyArticles, ...varanasiGuides, ...monthlyGuides]) {
+for (const article of [...familyGuides, ...newArticles, ...commercialArticles, ...seasonalArticles, ...regionalLuxuryArticles, ...pricingArticles, ...priceIntentArticles, ...ayodhyaPlanningArticles, ...lucknowPlanningArticles, ...pilgrimageFoodArticles, ...deogharArticles, ayodhyaWheelchairArticle, ...weeklyArticles, ...varanasiGuides, ...monthlyGuides]) {
   const html = renderNewArticle(article, sharedHeader, sharedFooter);
   const words = proseWordCount(html);
   if (words < (varanasiGuides.includes(article) || monthlyGuides.includes(article) ? 1501 : 500)) throw new Error(`${article.path} generated only ${words} prose words`);
@@ -577,6 +580,7 @@ for (const [file, href, label] of [
   await writeFile(file, html);
 }
 
+await finishPlanning(allArticles);
 await updateIndex();
 await updateSitemap();
 
