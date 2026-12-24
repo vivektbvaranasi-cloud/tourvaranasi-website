@@ -2566,5 +2566,21 @@
       "width": 1600,
       "height": 800
     }
+  ],
+  "blogs/post/manikarnika-ghat": [
+    {
+      "src": "/assets/images/journeys/manikarnika-ratneshwar-mahadev.webp",
+      "alt": "The leaning Ratneshwar Mahadev temple beside the Ganga near Manikarnika Ghat",
+      "width": 1440,
+      "height": 809
+    }
+  ],
+  "blogs/post/delhi-to-varanasi-train": [
+    {
+      "src": "/assets/images/journeys/vande-bharat-varanasi-junction.webp",
+      "alt": "An orange Vande Bharat train beside the Varanasi Junction platform sign",
+      "width": 1440,
+      "height": 811
+    }
   ]
 }

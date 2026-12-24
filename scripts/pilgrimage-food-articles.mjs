@@ -2,6 +2,28 @@ import { readFileSync } from 'node:fs';
 
 const guides = [
   {
+    n: 118,
+    published: "2026-12-24",
+    slug: "manikarnika-ghat",
+    title: "Manikarnika Ghat",
+    description: "Why Hindus cremate their dead, what happens at the burning ghat in Varanasi, and how to visit with care.",
+    hero: "/assets/images/journeys/manikarnika-ratneshwar-mahadev.webp",
+    heroAlt: "The leaning Ratneshwar Mahadev temple beside the Ganga near Manikarnika Ghat",
+    group: "Varanasi travel guides",
+    enquiry: "Tell us if you would prefer to discuss the traditions on a walk or leave the cremation ghats off your route.",
+  },
+  {
+    n: 119,
+    published: "2026-12-24",
+    slug: "delhi-to-varanasi-train",
+    title: "Delhi to Varanasi Train",
+    description: "Compare Vande Bharat and overnight Shiv Ganga trains, book from abroad and plan your Varanasi station pickup, hotel check-in and first evening.",
+    hero: "/assets/images/journeys/vande-bharat-varanasi-junction.webp",
+    heroAlt: "An orange Vande Bharat train beside the Varanasi Junction platform sign",
+    group: "Travel planning",
+    enquiry: "Share your train number, arrival date, hotel and luggage count for help arranging your Varanasi pickup.",
+  },
+  {
     "n": 83,
     "published": "2026-12-03",
     "slug": "kashi-vishwanath-mangla-aarti-booking",
@@ -25,9 +47,10 @@ const guides = [
   },
   {
     "n": 85,
+    "modified": "2026-12-24",
     "published": "2026-12-03",
     "slug": "varanasi-railway-stations-bsb-bsbs-ddu",
-    "title": "Which Varanasi Railway Station Should You Book? BSB, BSBS, BCY and DDU",
+    "title": "Which Varanasi Railway Station Should You Book? BSB, BNRS, BCY and DDU",
     "description": "Choose the right arrival station, read your ticket and arrange a pickup that works for your hotel, luggage and onward plans.",
     "hero": "/assets/images/user/service-standards-varanasi-overview.jpg",
     "heroAlt": "Varanasi, the destination for the rail transfers in this guide",

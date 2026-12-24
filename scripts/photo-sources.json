@@ -1271,5 +1271,19 @@
     "license": "Pexels",
     "terms": "https://www.pexels.com/license/",
     "usage": "Photographer location and Pexels description both identify Varanasi. Use a time-neutral caption since the page describes sunset."
+  },
+  "manikarnika-ratneshwar-mahadev.webp": {
+    "source": "https://commons.wikimedia.org/wiki/File:Ratneshwar_Mahadev_Temple,_Manikarnika_Ghat,_Varanasi.jpg",
+    "author": "Kanad Sanyal",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "Resized and converted to WebP."
+  },
+  "vande-bharat-varanasi-junction.webp": {
+    "source": "https://commons.wikimedia.org/wiki/File:Vande_Bharat_at_Varanasi_Junction.jpg",
+    "author": "Benison P Baby",
+    "license": "CC BY-SA 4.0",
+    "terms": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "Resized and converted to WebP."
   }
 }
